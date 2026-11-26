@@ -1,0 +1,99 @@
+# Model-Maker: loop 0 harness
+
+Exploratory harness for the question: **can a model learn to make other models better, and then itself?**
+This repo runs **loop 0 (calibrate)** of the plan on one NVIDIA DGX Spark (GB10, 128 GB unified memory).
+
+## Quick start (on the Spark)
+
+```bash
+bash scripts/setup_spark.sh           # NVIDIA PyTorch container, repo + HF cache mounted
+python -m mm env                      # must show "native_kernels_for_this_gpu": true
+tmux new -s mm 'bash scripts/loop.sh b00'
+```
+
+`scripts/loop.sh` does the whole loop: `env` → `bench` (first time only) → `smoke` → `run` → `bundle`.
+At the end, upload `results/b00_bundle.zip` (target: below 5 MB) to the chat.
+
+If the smoke test fails, the script stops. Send `logs/b00_smoke.txt` and `results/b00_smoke/summary.md`.
+
+## Commands
+
+| Command | What it does | Time |
+|---|---|---|
+| `python -m mm env` | Versions, GPU, sm_121 kernel check | seconds |
+| `python -m mm bench batches/b00.yaml` | E00: matmul TFLOPS, copy bandwidth, SDPA and torch.compile check, seconds per 100 steps per target, jobs/hour for 1–4 workers, maker tokens/s. Writes `results/bench.json` | ~15 min |
+| `python -m mm smoke batches/b00.yaml` | Every experiment at tiny size with the real models. Prints `SMOKE PASS` or the problems | ~10–20 min |
+| `python -m mm run batches/b00.yaml` | The batch. Resumable: rerun the same command after a crash, finished jobs are skipped | ≤ 40 h |
+| `python -m mm report batches/b00.yaml` | Rebuild `summary.md` and `tables/` from the ledger (works mid-run) | seconds |
+| `python -m mm bundle batches/b00.yaml` | Zip for upload | seconds |
+
+Options: `--workers N` overrides the bench choice. `--smoke` makes `report`/`bundle` use the smoke results.
+
+## What loop 0 measures
+
+| ID | Question | Decision rule (written before the run) |
+|---|---|---|
+| E00 | What does this box deliver, and how many concurrent workers maximise jobs/hour? | Use the recommended worker count |
+| E01 | Base score and default-recipe score for 24 tasks × 3 targets | — |
+| E02 | Reward noise: same recipe, 5 seeds | Seed std ≤ 0.25 × median headroom |
+| E03 | Do ¼-length inner runs rank recipes like full runs? | Mean Spearman ρ ≥ 0.7 → use short runs in loop 1 |
+| E04 | Oracle per task × target (25 recipes); random-search baseline at k = 1, 4, 16 | ≥ 12 pairs with headroom ≥ 0.10 |
+| E06p | Preview: one-shot recipes from a prompted Qwen3-4B | — (pipeline check, first numbers) |
+| E09 | Can Qwen3-1.7B/4B write useful weights for tiny MLPs as text? | Beats random init in ≥ 50 % of parsed samples → keep text output; else weight head |
+
+Main metric: normalised gain `g = (score − base) / (oracle − base)`, on a hidden test set that makers never see.
+
+## Design choices for the GB10
+
+The Spark has plenty of memory but only 273 GB/s of bandwidth and about 100 BF16 TFLOPS. So:
+
+- **Small targets, many jobs.** Loop-0 targets are 135M–600M. All of them fit in every worker's memory, so there is no reload between jobs.
+- **Several workers on one GPU.** Small models leave the GPU idle during Python overhead and short decode steps. `mm bench` measures 1–4 workers and picks the best.
+- **No reload between recipes.** LoRA wrappers (rank ≤ 32) are injected once per model. Each job only re-initialises and enables the modules and rank it needs.
+- **Device-resident data.** The training subset is padded once and kept on the GPU. Each step only indexes into it.
+- **LM head only where the loss is.** The vocab projection runs only on answer tokens, about 1/5 of positions. This matters most for Qwen3's 151k vocab.
+- **Fused AdamW, bf16 weights, fp32 LoRA masters, TF32, SDPA.** There are no host syncs except every 25 steps.
+- **Large-batch greedy evaluation that stops at newline.** Decode is bandwidth-bound, so more rows per weight read is almost free.
+- **The maker LLM runs first, alone, in its own process.** Its memory is fully freed before the training workers start.
+- **Portable stack.** No flash-attn, bitsandbytes or Triton dependency, since these often lack aarch64 + sm_121 builds. torch.compile is off; `mm bench` reports whether it works on your image.
+
+## Layout
+
+```
+mm/
+  cli.py              commands
+  config.py           batch loading, smoke overrides
+  hw.py               runtime flags, env report, micro-benchmarks
+  tasks/suite.py      24 procedural tasks (6 families); hidden test split
+  recipes.py          Arm A0 action space (LoRA recipe)
+  lora.py             in-place LoRA (also the Arm B weight interface)
+  data.py             tokenisation, device-resident batches
+  executors/recipe_lora.py   training loop
+  evaluate.py         exact-match evaluation
+  makers/llm.py       maker backend (HF; vLLM optional with fallback)
+  makers/prompted_recipe.py  Arm A0 prompted maker
+  weightspace/tiny.py E09 tiny-MLP weight writing
+  llm_phase.py        phase 1: all maker-LLM work
+  run/                job expansion, ledger, workers, scheduler
+  analysis/report.py  summary.md, tables, gate checks
+batches/b00.yaml      loop 0
+tests/test_cpu.py     CPU tests with tiny random models
+```
+
+## Outputs (`results/b00/`)
+
+`summary.md` (gates first) · `tables/*.csv` (runs, costs, oracle, noise, proxy, E09, prompted preview, failures) · `runs.jsonl` (ledger) · `ww_*.jsonl` (E09 rows) · `artifacts/*.jsonl` (maker outputs) · `env.json` · `config.json` · `llm_phase.json`.
+
+## Troubleshooting
+
+- **`native_kernels_for_this_gpu: false`.** The PyTorch build is too old for sm_121. Use a newer NVIDIA PyTorch container.
+- **vLLM.** It is off by default (`llm.backend: hf`). To try it, set `backend: vllm`. Any start-up error falls back to HF and is recorded in `llm_phase.json`. Community sm_121 vLLM builds exist if the stock one fails.
+- **CUDA MPS (optional).** If `nvidia-cuda-mps-control -d` works on your Spark, kernels from several workers can overlap. Start it, delete `results/bench.json`, and rerun `mm bench` to see if the recommended worker count goes up.
+- **Out of time.** Jobs run in priority order (E01 → E02 → E03 → E04 → E06p), cheapest first. At the deadline, no new jobs start, and the report uses what finished.
+- **A worker dies.** Its job is logged as failed and the worker restarts. A failed job is retried once on the next `mm run`.
+
+## Tests (CPU, no downloads)
+
+```bash
+MM_TINY=1 pytest -q tests/
+```

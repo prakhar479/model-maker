@@ -1,0 +1,79 @@
+# Loop 0: calibrate. Plan: Model-Maker Exploratory Research Plan, Phase 0.
+# Order of work: LLM phase (E09, E06p recipes) -> training jobs by priority, cheap first.
+name: b00
+deadline_hours: 40
+workers: auto            # from results/bench.json (run `mm bench` first)
+
+targets:
+  smollm2-135m: {hf: HuggingFaceTB/SmolLM2-135M, params_m: 135}
+  smollm2-360m: {hf: HuggingFaceTB/SmolLM2-360M, params_m: 360}
+  qwen3-0.6b:   {hf: Qwen/Qwen3-0.6B-Base, params_m: 600}
+
+makers:
+  qwen3-1.7b: {hf: Qwen/Qwen3-1.7B}
+  qwen3-4b:   {hf: Qwen/Qwen3-4B}
+
+llm:
+  backend: hf            # "vllm" if it works on your image; falls back to hf on any error
+  batch_size: 32
+
+bench:
+  target: smollm2-360m
+  workers: [1, 2, 3, 4]
+  maker: qwen3-4b
+
+experiments:
+  # E01: base scores and the default recipe on every task x target.
+  - id: E01
+    kind: base_default
+    priority: 0
+    tasks: all
+    targets: [smollm2-135m, smollm2-360m, qwen3-0.6b]
+
+  # E02: reward noise. Same recipe, 5 seeds. Gate: seed std <= 0.25 x median headroom.
+  - id: E02
+    kind: noise
+    priority: 1
+    tasks: {per_family: 2}
+    targets: [smollm2-360m]
+    include_default: true
+    random_recipes: 3
+    seeds: [0, 1, 2, 3, 4]
+
+  # E03: proxy fidelity. Do 1/4-length runs rank recipes like full runs? Gate: mean rho >= 0.7.
+  - id: E03
+    kind: proxy
+    priority: 2
+    tasks: {per_family: 2}
+    targets: [smollm2-360m]
+    random_recipes: 16
+    budgets: [0.25, 1.0]
+    seeds: [0]
+
+  # E04: oracle sweep (reduced). Gives the oracle per task x target and the random-search baseline.
+  - id: E04
+    kind: sweep
+    priority: 3
+    tasks: {per_family: 3}
+    targets: [smollm2-135m, smollm2-360m, qwen3-0.6b]
+    include_default: true
+    random_recipes: 24
+    seeds: [0]
+
+  # E06p: preview of a prompted maker (one-shot recipes), on the same tasks as E04.
+  - id: E06p
+    kind: prompted_recipe
+    priority: 4
+    maker: qwen3-4b
+    tasks: {per_family: 3}
+    targets: [smollm2-360m]
+    samples: 4
+    seeds: [0]
+
+  # E09: can an LLM write useful weights for tiny MLPs as text?
+  - id: E09
+    kind: weight_write
+    makers: [qwen3-1.7b, qwen3-4b]
+    samples: 8
+    thinking: [false, true]
+    max_new_tokens: 700

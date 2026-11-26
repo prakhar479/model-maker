@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modelmaker"
+version = "0.1.0"
+description = "Exploratory harness: can a model learn to improve models (RSI study)"
+requires-python = ">=3.10"
+# torch is NOT listed on purpose: use the one in the NVIDIA container (sm_121 kernels).
+dependencies = ["transformers>=4.56", "tokenizers", "huggingface_hub", "pyyaml", "numpy"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+mm = "mm.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mm*"]
