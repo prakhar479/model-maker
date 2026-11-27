@@ -118,3 +118,41 @@ def test_smoke_end_to_end(tmp_path):
                         "--smoke", "--results-dir", str(tmp_path)], cwd=ROOT, capture_output=True, text=True, timeout=300)
     assert b.returncode == 0, b.stderr[-2000:]
     assert (tmp_path / "b00_smoke_bundle.zip").exists()
+
+
+def test_shards_partition_and_merge(tmp_path):
+    from mm.analysis.report import _load_rows
+    from mm.run.jobs import shard_of
+
+    batch = os.path.join(ROOT, "tests", "fixtures", "tiny_batch.yaml")
+    base = [sys.executable, "-m", "mm", "run", batch, "--tiny", "--workers", "1", "--results-dir", str(tmp_path)]
+    for i in (0, 1):
+        p = subprocess.run(base + ["--shard", f"{i}/2"], cwd=ROOT, capture_output=True, text=True, timeout=600)
+        assert p.returncode == 0, p.stdout[-2000:] + p.stderr[-2000:]
+    out = tmp_path / "tiny"
+    ledgers = sorted(f.name for f in out.glob("runs*.jsonl"))
+    assert ledgers == ["runs.s0of2.jsonl", "runs.s1of2.jsonl"]
+    cfg = load_batch(batch)
+    cfg["results_dir"] = str(tmp_path)
+    jobs = expand(cfg)  # artifacts now exist, so E06p jobs expand too
+    rows = _load_rows(str(out))
+    assert {r["id"] for r in rows if r["status"] == "ok"} == {j["id"] for j in jobs}
+    s0 = [json.loads(x) for x in open(out / "runs.s0of2.jsonl")]
+    assert any(r["recipe_tag"].startswith("maker:") for r in s0)  # maker jobs live on shard 0
+    assert all(shard_of(j, 2) == 0 for j in jobs if "origin" in j)
+    # Re-running a shard does nothing: every job is already done somewhere.
+    p = subprocess.run(base + ["--shard", "1/2"], cwd=ROOT, capture_output=True, text=True, timeout=600)
+    assert "0 jobs to run" in p.stdout
+    assert (out / "cost.s0of2.json").exists()
+
+
+def test_cost_guard_stops_new_jobs(tmp_path):
+    batch = os.path.join(ROOT, "tests", "fixtures", "tiny_batch.yaml")
+    prof = os.path.join(ROOT, "tests", "fixtures", "pricey.yaml")
+    status = tmp_path / "status.json"
+    p = subprocess.run([sys.executable, "-m", "mm", "run", batch, "--tiny", "--workers", "1", "--profile", prof,
+                        "--results-dir", str(tmp_path), "--status-file", str(status)],
+                       cwd=ROOT, capture_output=True, text=True, timeout=600)
+    assert p.returncode == 0, p.stderr[-2000:]
+    st = json.load(open(status))
+    assert st["done"] == 0 and st["remaining"] > 0

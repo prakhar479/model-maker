@@ -27,7 +27,8 @@ def run_pool(cfg: dict, jobs: list[dict], ledger, workers: int, deadline_ts: flo
              log=print) -> dict:
     ctx = mp.get_context("spawn")
     task_q, res_q = ctx.Queue(), ctx.Queue()
-    threads = max(2, (os.cpu_count() or 8) // max(1, workers) - 1)
+    cpus = int(os.environ.get("MM_CPUS", os.cpu_count() or 8))  # CPUs for this shard
+    threads = max(2, cpus // max(1, workers) - 1)
     procs: dict[int, mp.Process] = {}
 
     def start(wid):

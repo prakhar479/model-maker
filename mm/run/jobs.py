@@ -81,3 +81,11 @@ def expand(cfg: dict) -> list[dict]:
         else:
             raise ValueError(f"unknown experiment kind {kind}")
     return sorted(jobs.values(), key=lambda j: (j["priority"], j["est_cost"]))
+
+
+def shard_of(job: dict, n: int) -> int:
+    """Maker-output jobs stay on shard 0, which ran the LLM phase and holds the artifacts.
+    Everything else is spread by job id, so the split is stable across restarts."""
+    if n == 1 or "origin" in job:
+        return 0
+    return int(job["id"], 16) % n

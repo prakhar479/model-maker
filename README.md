@@ -1,15 +1,61 @@
 # Model-Maker: loop 0 harness
 
 Exploratory harness for the question: **can a model learn to make other models better, and then itself?**
-This repo runs **loop 0 (calibrate)** of the plan on one NVIDIA DGX Spark (GB10, 128 GB unified memory).
+This repo runs **loop 0 (calibrate)** of the plan. It runs on **Azure GPU VMs** (now) and an
+**NVIDIA DGX Spark** (later). The code is the same; a hardware profile (`--profile`) sets the differences.
 
-## Quick start (on the Spark)
+## Quick start on Azure
+
+Everything below `local$` runs on your own machine (Azure CLI logged in). Everything below `vm$` runs on a VM.
+
+**Once per subscription**
+1. In the portal, open **Quotas → Compute** and request vCPU quota in your region for the GPU family
+   (for example "Standard NCADSH100v5 Family vCPUs": 40 per NC40ads H100 VM). For spot VMs, also request
+   "Total Regional Spot vCPUs". Approval can take a few days.
+2. In **Cost Management → Budgets**, add alerts at 50 %, 80 % and 100 % of the credits.
+
+**Each batch**
+```bash
+local$ cp scripts/azure/azure.env.example scripts/azure/azure.env   # edit: subscription, storage name, VM size
+local$ bash scripts/azure/create.sh                                 # RG, storage, N VMs with identities
+local$ scp modelmaker.zip azureuser@<vm-ip>:  &&  ssh azureuser@<vm-ip>
+vm$    unzip modelmaker.zip && cd modelmaker && bash scripts/azure/vm_setup.sh
+vm$    source ~/mmenv/bin/activate
+vm$    python -m mm env
+vm$    python -m mm bench batches/b00.yaml --profile azure-h100      # once per GPU type (~10 min)
+vm$    python -m mm smoke batches/b00.yaml --profile azure-h100      # must print SMOKE PASS
+vm$    sudo systemctl enable --now mm                                # start; survives reboot and eviction
+vm$    tail -f logs/run_s*.log
+local$ tmux new -s watch 'bash scripts/azure/watch.sh'              # restarts evicted spot VMs
+```
+Each VM **deallocates itself** when its shards finish, so it stops billing. Then:
+```bash
+local$ bash scripts/azure/fetch.sh        # downloads all shards, builds results/b00_bundle.zip
+local$ bash scripts/azure/teardown.sh     # deletes the VMs; results stay in storage
+```
+Upload `results/b00_bundle.zip` to the chat.
+
+**How the Azure run works**
+- **Shards.** `--shard i/n` gives a process a fixed, hash-based slice of the jobs. There is one process per
+  GPU, across one or more VMs. Shard 0 also runs the maker-LLM phase and the jobs that use its outputs.
+- **Spot-safe.** On eviction, Azure deallocates the VM. `watch.sh` starts it again when capacity returns,
+  and systemd reruns `run_vm.sh`. Every shard then skips jobs already in its ledger. A job that was
+  running at eviction is simply run again.
+- **Results.** They sync to Blob storage every 5 minutes and at the end. A fresh disk restores from Blob.
+- **Cost guard.** The profile sets `price_per_gpu_hour` and `max_cost_usd`. Each shard stops starting new
+  jobs when its share is spent. Time is counted while `mm run` is active, at the on-demand price, so spot
+  runs are over-counted on purpose. Azure budget alerts remain the real guard.
+- **Failures.** After 5 failed starts, a VM tags itself `failed` and deallocates, so it never idles
+  while billing.
+
+## Quick start on the DGX Spark
 
 ```bash
 bash scripts/setup_spark.sh           # NVIDIA PyTorch container, repo + HF cache mounted
 python -m mm env                      # must show "native_kernels_for_this_gpu": true
 tmux new -s mm 'bash scripts/loop.sh b00'
 ```
+(Add `--profile spark` to the `mm` commands if you run them by hand.)
 
 `scripts/loop.sh` does the whole loop: `env` → `bench` (first time only) → `smoke` → `run` → `bundle`.
 At the end, upload `results/b00_bundle.zip` (target: below 5 MB) to the chat.
@@ -27,7 +73,8 @@ If the smoke test fails, the script stops. Send `logs/b00_smoke.txt` and `result
 | `python -m mm report batches/b00.yaml` | Rebuild `summary.md` and `tables/` from the ledger (works mid-run) | seconds |
 | `python -m mm bundle batches/b00.yaml` | Zip for upload | seconds |
 
-Options: `--workers N` overrides the bench choice. `--smoke` makes `report`/`bundle` use the smoke results.
+Options: `--profile NAME` (spark, azure-h100, azure-a100) · `--shard i/n` · `--workers N` overrides the
+bench choice · `--smoke` makes `report`/`bundle` use the smoke results.
 
 ## What loop 0 measures
 

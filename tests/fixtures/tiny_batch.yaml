@@ -1,0 +1,13 @@
+name: tiny
+deadline_hours: 1
+data: {train_pool: 64, dev_n: 8, test_n: 16, seed: 1}
+targets:
+  smollm2-135m: {hf: x, params_m: 135}
+makers:
+  qwen3-4b: {hf: y}
+experiments:
+  - {id: E01, kind: base_default, priority: 0, tasks: {spread: 2}, targets: [smollm2-135m], budget_scale: 0.05}
+  - {id: E04, kind: sweep, priority: 3, tasks: {spread: 2}, targets: [smollm2-135m], include_default: true,
+     random_recipes: 3, seeds: [0], budget_scale: 0.05}
+  - {id: E06p, kind: prompted_recipe, priority: 4, maker: qwen3-4b, tasks: {spread: 1},
+     targets: [smollm2-135m], samples: 2, seeds: [0], budget_scale: 0.05}

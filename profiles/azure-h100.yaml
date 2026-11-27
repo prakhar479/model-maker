@@ -1,0 +1,11 @@
+# Azure NCads H100 v5 (H100 NVL 94 GB, ~3.9 TB/s). One shard per GPU.
+profile_name: azure-h100
+llm:
+  backend: vllm            # works on x86 + H100; falls back to hf on any error
+  batch_size: 64
+  vllm: {gpu_memory_utilization: 0.80}
+eval: {batch_size: 256}
+bench: {workers: [2, 4, 6, 8]}
+cloud:
+  price_per_gpu_hour: 6.98 # on-demand East US list price; spot is far lower, so this over-counts
+  max_cost_usd: 300        # whole batch, split evenly across shards

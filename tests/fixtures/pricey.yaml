@@ -1,0 +1,2 @@
+profile_name: pricey
+cloud: {price_per_gpu_hour: 100.0, max_cost_usd: 0.001}

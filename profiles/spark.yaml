@@ -1,0 +1,5 @@
+# NVIDIA DGX Spark (GB10, 128 GB unified, 273 GB/s). Free to run: no cost guard.
+profile_name: spark
+llm: {backend: hf, batch_size: 32}
+bench: {workers: [1, 2, 3, 4]}
+cloud: {price_per_gpu_hour: 0.0, max_cost_usd: null}

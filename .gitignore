@@ -2,3 +2,4 @@ results/
 __pycache__/
 *.egg-info/
 .pytest_cache/
+scripts/azure/azure.env

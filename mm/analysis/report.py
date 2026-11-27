@@ -19,16 +19,13 @@ MIN_HEADROOM = 0.10
 
 # ------------------------------------------------------------------ helpers
 def _load_rows(out_dir):
-    path = os.path.join(out_dir, "runs.jsonl")
+    """Merge every shard's ledger (runs*.jsonl); keep the latest ok row per job."""
+    from ..run.ledger import read_rows
+
     latest: dict[str, dict] = {}
-    if os.path.exists(path):
-        for line in open(path):
-            try:
-                r = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if r.get("status") == "ok" or latest.get(r["id"], {}).get("status") != "ok":
-                latest[r["id"]] = r
+    for r in read_rows(sorted(glob.glob(os.path.join(out_dir, "runs*.jsonl")))):
+        if r.get("status") == "ok" or latest.get(r["id"], {}).get("status") != "ok":
+            latest[r["id"]] = r
     return list(latest.values())
 
 
@@ -87,6 +84,20 @@ def expected_best_of_k(values, k):
     return sum(v[i] * math.comb(i, k - 1) / tot for i in range(k - 1, n))
 
 
+def bench_path(cfg):
+    return os.path.join(cfg["results_dir"], f"bench_{cfg.get('profile_name', 'default')}.json")
+
+
+def _spent(out_dir):
+    tot = 0.0
+    for p in glob.glob(os.path.join(out_dir, "cost*.json")):
+        try:
+            tot += json.load(open(p)).get("usd", 0.0)
+        except (OSError, json.JSONDecodeError):
+            pass
+    return tot
+
+
 def _exp_kinds(cfg):
     return {e["id"]: e["kind"] for e in cfg.get("experiments", [])}
 
@@ -101,14 +112,18 @@ def build(cfg: dict, out_dir: str) -> str:
     S: list[str] = [f"# Results: {cfg['name']}", ""]
     gates: list[tuple[str, str, str]] = []
 
-    env = json.load(open(os.path.join(out_dir, "env.json"))) if os.path.exists(os.path.join(out_dir, "env.json")) else {}
-    bench_p = os.path.join(cfg["results_dir"], "bench.json")
+    envs = sorted(glob.glob(os.path.join(out_dir, "env*.json")))
+    env = json.load(open(envs[0])) if envs else {}
+    bench_p = bench_path(cfg)
     bench = json.load(open(bench_p)) if os.path.exists(bench_p) else {}
     ts = [r["ts"] for r in rows if "ts" in r]
     S += ["## Overview", "",
           f"- Jobs: {len(ok)} ok, {len(bad)} failed. Worker-hours: {sum(r.get('wall_s', 0) for r in rows) / 3600:.2f}. "
           f"Wall clock: {((max(ts) - min(ts)) / 3600 if ts else 0):.2f} h.",
           f"- Commits: {sorted({r.get('commit', '?') for r in ok})}",
+          f"- Shards: {len(glob.glob(os.path.join(out_dir, 'runs*.jsonl')))} ledger file(s). "
+          f"Estimated run cost: ${_spent(out_dir):.0f} "
+          f"(GPU-hours while `mm run` was active x price per GPU-hour; check Azure Cost Management).",
           f"- GPU: {env.get('gpu_name', '?')} (cc {env.get('capability', '?')}), torch {env.get('torch', '?')}, "
           f"CUDA {env.get('torch_cuda', '?')}, native kernels for this GPU: {env.get('native_kernels_for_this_gpu', '?')}",
           ""]

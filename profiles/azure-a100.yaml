@@ -1,0 +1,11 @@
+# Azure NC24ads A100 v4 (A100 80 GB PCIe). One shard per GPU.
+profile_name: azure-a100
+llm:
+  backend: vllm
+  batch_size: 64
+  vllm: {gpu_memory_utilization: 0.80}
+eval: {batch_size: 256}
+bench: {workers: [2, 3, 4, 6]}
+cloud:
+  price_per_gpu_hour: 3.673
+  max_cost_usd: 200

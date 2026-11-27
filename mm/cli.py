@@ -6,6 +6,9 @@
   python -m mm run    batches/b00.yaml     # the real batch (resumable)
   python -m mm report batches/b00.yaml     # rebuild summary.md from the ledger
   python -m mm bundle batches/b00.yaml     # zip to upload back into the chat
+
+Add --profile azure-h100 (or azure-a100, spark) for hardware settings and the cost guard,
+and --shard i/n to split one batch across GPUs or VMs (one process per GPU).
 """
 from __future__ import annotations
 
@@ -28,10 +31,12 @@ def _resolve_workers(cfg, override):
         return int(override)
     if cfg.get("workers", "auto") != "auto":
         return int(cfg["workers"])
-    p = os.path.join(cfg["results_dir"], "bench.json")
+    from .analysis.report import bench_path
+
+    p = bench_path(cfg)
     if os.path.exists(p):
         return int(json.load(open(p)).get("recommended_workers", 2))
-    print("[mm] no bench.json yet: using 2 workers (run `mm bench` to tune this)")
+    print(f"[mm] no {p} yet: using 2 workers (run `mm bench` to tune this)")
     return 2
 
 
@@ -61,11 +66,48 @@ def cmd_env(cfg, args):
               "PyTorch container (see scripts/setup_spark.sh).")
 
 
+def _cost_guard(cfg, out, t0):
+    """Track GPU time for this shard across restarts; return (deadline cap, writer thread stop fn)."""
+    import threading
+
+    from .config import shard_suffix
+
+    price = float(cfg["cloud"].get("price_per_gpu_hour") or 0)
+    cap = cfg["cloud"].get("max_cost_usd")
+    path = os.path.join(out, f"cost{shard_suffix(cfg)}.json")
+    prev = json.load(open(path)).get("gpu_s", 0.0) if os.path.exists(path) else 0.0
+    limit = float("inf")
+    if price > 0 and cap:
+        share_s = cap / cfg["shard"]["n"] / price * 3600
+        limit = t0 + max(0.0, share_s - prev)
+        print(f"[mm] cost guard: ${price}/GPU-h, shard budget ${cap / cfg['shard']['n']:.0f}, "
+              f"already used ${prev / 3600 * price:.0f}, stops new jobs in {(limit - t0) / 3600:.1f} h")
+    stop = threading.Event()
+
+    def write():
+        s = prev + time.time() - t0
+        with open(path, "w") as f:
+            json.dump({"gpu_s": round(s), "usd": round(s / 3600 * price, 2), "price_per_gpu_hour": price}, f)
+
+    def loop():
+        while not stop.wait(60):
+            write()
+
+    threading.Thread(target=loop, daemon=True).start()
+
+    def finish():
+        stop.set()
+        write()
+
+    return limit, finish
+
+
 def cmd_run(cfg, args, smoke=False):
     from .analysis import report
+    from .config import shard_suffix
     from .hw import env_report, setup_runtime, write_json
     from .llm_phase import needs_llm, run_llm_phase
-    from .run.jobs import expand
+    from .run.jobs import expand, shard_of
     from .run.ledger import Ledger
     from .run.scheduler import run_pool
     from .targets import prefetch
@@ -75,33 +117,43 @@ def cmd_run(cfg, args, smoke=False):
     if smoke and os.path.isdir(out):
         shutil.rmtree(out)
     os.makedirs(out, exist_ok=True)
+    sh, sfx = cfg["shard"], shard_suffix(cfg)
     t0 = time.time()
-    deadline = t0 + cfg["deadline_hours"] * 3600
-    write_json(os.path.join(out, "env.json"), env_report())
+    budget_stop, finish_cost = _cost_guard(cfg, out, t0)
+    deadline = min(t0 + cfg["deadline_hours"] * 3600, budget_stop)
+    write_json(os.path.join(out, f"env{sfx}.json"), env_report())
     write_json(os.path.join(out, "config.json"), cfg)
+    try:
+        hf = [cfg["targets"][t]["hf"] for t in _used_targets(cfg)]
+        if sh["i"] == 0:
+            hf += [cfg["makers"][m]["hf"] for m in _used_makers(cfg)]
+        pf = prefetch(hf)
+        if any(v != "ok" for v in pf.values()):
+            print(f"[mm] download problems: {pf}")
 
-    hf = [cfg["targets"][t]["hf"] for t in _used_targets(cfg)] + [cfg["makers"][m]["hf"] for m in _used_makers(cfg)]
-    pf = prefetch(hf)
-    if any(v != "ok" for v in pf.values()):
-        print(f"[mm] download problems: {pf}")
+        if sh["i"] == 0 and needs_llm(cfg) and time.time() < deadline:
+            print("[mm] phase 1: maker LLM steps")
+            code = run_llm_phase(cfg, tiny=args.tiny)
+            if code != 0:
+                print(f"[mm] LLM phase exited with code {code}; continuing with training jobs")
 
-    if needs_llm(cfg):
-        print("[mm] phase 1: maker LLM steps")
-        code = run_llm_phase(cfg, tiny=args.tiny)
-        if code != 0:
-            print(f"[mm] LLM phase exited with code {code}; continuing with training jobs")
-
-    jobs = expand(cfg)
-    ledger = Ledger(os.path.join(out, "runs.jsonl"))
-    done = ledger.done_ids(cfg["max_attempts"])
-    todo = [j for j in jobs if j["id"] not in done]
-    workers = _resolve_workers(cfg, args.workers)
-    print(f"[mm] phase 2: {len(todo)} jobs to run ({len(jobs) - len(todo)} already done), {workers} workers, "
-          f"deadline in {(deadline - time.time()) / 3600:.1f} h")
-    stats = run_pool(cfg, todo, ledger, workers, deadline, tiny=args.tiny)
+        jobs = [j for j in expand(cfg) if shard_of(j, sh["n"]) == sh["i"]]
+        ledger = Ledger(os.path.join(out, f"runs{sfx}.jsonl"))
+        done = ledger.done_ids(cfg["max_attempts"])
+        todo = [j for j in jobs if j["id"] not in done]
+        workers = _resolve_workers(cfg, args.workers)
+        print(f"[mm] phase 2 (shard {sh['i']}/{sh['n']}): {len(todo)} jobs to run "
+              f"({len(jobs) - len(todo)} already done), {workers} workers, "
+              f"stops new jobs in {(deadline - time.time()) / 3600:.1f} h")
+        stats = run_pool(cfg, todo, ledger, workers, deadline, tiny=args.tiny)
+        stats["remaining"] = len([j for j in jobs if j["id"] not in ledger.done_ids(cfg["max_attempts"])])
+    finally:
+        finish_cost()
     print(f"[mm] pool finished: {stats}")
     path = report.build(cfg, out)
     print(f"[mm] report: {path}")
+    if args.status_file:
+        write_json(args.status_file, {**stats, "shard": sh, "time": time.time()})
     return stats
 
 
@@ -144,12 +196,14 @@ def cmd_bundle(cfg, args):
         for root, _, files in os.walk(out):
             for f in files:
                 p = os.path.join(root, f)
-                if f == "runs.jsonl":
+                if f.startswith("runs") and f.endswith(".jsonl"):
                     continue  # tables/runs.csv carries the same rows, smaller
                 z.write(p, os.path.relpath(p, cfg["results_dir"]))
-        bp = os.path.join(cfg["results_dir"], "bench.json")
+        from .analysis.report import bench_path
+
+        bp = bench_path(cfg)
         if os.path.exists(bp):
-            z.write(bp, "bench.json")
+            z.write(bp, os.path.basename(bp))
         # a small sample of predictions for qualitative checks
         from .analysis.report import _load_rows
 
@@ -231,8 +285,10 @@ def cmd_bench(cfg, args):
         p.join()
         res["maker"] = q.get() if not q.empty() else {"error": f"exit {p.exitcode}"}
         print("maker:", res["maker"])
-    write_json(os.path.join(cfg["results_dir"], "bench.json"), res)
-    print(f"recommended workers: {res.get('recommended_workers')} -> {cfg['results_dir']}/bench.json")
+    from .analysis.report import bench_path
+
+    write_json(bench_path(cfg), res)
+    print(f"recommended workers: {res.get('recommended_workers')} -> {bench_path(cfg)}")
 
 
 def _bench_maker(cfg, mk, tiny, q):
@@ -267,12 +323,17 @@ def main(argv=None):
     ap.add_argument("--no-maker", action="store_true", help="bench: skip the maker LLM timing")
     ap.add_argument("--results-dir", default=None)
     ap.add_argument("--smoke", action="store_true", help="report/bundle: use the smoke-test results")
+    ap.add_argument("--profile", default=None, help="hardware profile: spark, azure-h100, azure-a100")
+    ap.add_argument("--shard", default=None, help="run: i/n, this process runs shard i of n")
+    ap.add_argument("--status-file", default=None, help="run: write final stats JSON here")
     args = ap.parse_args(argv)
     if args.tiny:
         os.environ["MM_TINY"] = "1"
-    from .config import load_batch
+    from .config import load_batch, parse_shard
 
-    cfg = load_batch(args.batch) if args.command != "env" or os.path.exists(args.batch) else {}
+    cfg = load_batch(args.batch, args.profile) if args.command != "env" or os.path.exists(args.batch) else {}
+    if cfg:
+        cfg["shard"] = parse_shard(args.shard)
     if args.results_dir:
         cfg["results_dir"] = args.results_dir
     if args.smoke and args.command in ("report", "bundle"):
