@@ -19,14 +19,22 @@ The `mm/framework/` package implements an end-to-end, CPU-first reinforcement le
 - **Level 1 Extension (`mm/framework/level1_llm.py`)**: Connects `Level1ArmAPolicy` and direct LoRA weight injection to `LoadedTarget` (runs on CPU with `MM_TINY=1` or on GPU with pretrained HF small LLMs).
 - **Level 2 Isolated Self-Improvement (`mm/framework/self_improve.py`)**: `ImmutableModelRegistry` (SHA-256 verified, refuses overwriting `v0`), isolated candidate cloning, LoRA self-adaptation on the maker's own backbone, general-capability retention checks, and an independent held-out H3 meta-test suite.
 
-### Quick start (CPU, no GPU or downloads required)
+### Systematic Experiment Records & Findings
+
+- **Research report**: [`docs/FINDINGS.md`](docs/FINDINGS.md) — full methodology, statistical comparisons, captured figures, limitations, and Level 0 / Level 1 GPU / Level 2 RSI results.
+- **Master experiment registry**: [`results/experiment_registry.json`](results/experiment_registry.json) and [`results/experiment_registry.csv`](results/experiment_registry.csv) — machine-readable index of every run, hardware, config, headline metric, verdict, and artifact path (rebuilt via `python scripts/build_experiment_registry.py`).
+
+### Quick start (CPU & GPU)
 
 ```bash
 pip install -e . --no-build-isolation --no-deps
-python scripts/run_level0_h1.py              # Level 0 H1 experiment (3 RL seeds, tables, figures)
-python scripts/run_level2_rsi.py             # Level 2 isolated self-improvement (H2 & H3)
-python -m mm l1-demo --tiny                  # Level 1 Transformer LM RL + LoRA demo on CPU
-MM_TINY=1 pytest -q tests/                   # Full unit & integration test suite (17 tests)
+python scripts/run_level0_h1.py                    # Level 0 H1 experiment (CPU, 3 RL seeds)
+python scripts/run_level2_rsi.py                   # Level 2 isolated self-improvement (CPU, H2 & H3)
+HF_HUB_DISABLE_XET=1 python scripts/run_level1_gpu.py      # Level 1 H1 on GPU (SmolLM2-135M & 360M)
+HF_HUB_DISABLE_XET=1 python scripts/run_level2_gpu_rsi.py  # Level 2 isolated RSI on GPU (SmolLM2)
+python scripts/build_experiment_registry.py        # Rebuild master experiment registry
+python -m mm l1-demo --tiny                        # Level 1 Transformer LM RL + LoRA demo on CPU
+MM_TINY=1 pytest -q tests/                         # Full unit & integration test suite (17 tests)
 ```
 
 ---

@@ -37,16 +37,18 @@ def evaluate(target, task, examples, batch_size: int, max_new_cap: int, device) 
         mask = enc["attention_mask"]
         finished = [False] * ids.shape[0]
         gen_toks = []
-        for _ in range(max_new):
-            logits = model(input_ids=ids, attention_mask=mask, use_cache=False).logits[:, -1, :]
-            nxt = logits.argmax(dim=-1, keepdim=True)
+        pkv = None
+        for step in range(max_new):
+            inp = ids if step == 0 else nxt
+            out = model(input_ids=inp, attention_mask=mask, past_key_values=pkv, use_cache=True)
+            pkv = out.past_key_values
+            nxt = out.logits[:, -1, :].argmax(dim=-1, keepdim=True)
             gen_toks.append(nxt.cpu())
             if stop_ids:
                 nxt_list = gen_toks[-1].squeeze(-1).tolist()
                 finished = [f or (t in stop_ids) for f, t in zip(finished, nxt_list)]
                 if all(finished):
                     break
-            ids = torch.cat([ids, nxt], dim=1)
             mask = torch.cat([mask, torch.ones_like(nxt)], dim=1)
         gen = torch.cat(gen_toks, dim=1) if gen_toks else ids[:, :0].cpu()
         texts = [tok.decode(row, skip_special_tokens=True) for row in gen.tolist()]

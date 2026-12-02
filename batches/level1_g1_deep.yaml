@@ -1,0 +1,59 @@
+# Experiment G1: Deeper Level 1 H1 on All 24 Tasks x 3 Model Families + Real Qwen3-1.7B Prompted Baseline
+name: g1_deep_l1
+results_dir: results/g1_deep_l1
+seed: 42
+
+targets:
+  smollm2-135m: {hf: HuggingFaceTB/SmolLM2-135M, params_m: 135, seen: true}
+  smollm2-360m: {hf: HuggingFaceTB/SmolLM2-360M, params_m: 360, seen: false}
+  qwen3-0.6b:   {hf: Qwen/Qwen3-0.6B-Base, params_m: 600, seen: false}
+
+prompted_maker:
+  name: qwen3-1.7b
+  hf: Qwen/Qwen3-1.7B
+
+tasks:
+  seen:
+    - alg/reverse_word
+    - alg/sort_digits
+    - alg/count_char
+    - fmt/kv_to_json
+    - fmt/date_iso_to_dmy
+    - fmt/snake_to_camel
+    - cls/sentiment
+    - cls/parity
+    - cls/topic
+    - ext/email
+    - ext/order_id
+    - ext/person
+  unseen:
+    - alg/dedupe
+    - fmt/title_case
+    - cls/has_duplicate
+    - ext/price
+    - math/add
+    - math/mul1
+    - math/mod
+    - math/linear
+    - tool/timer
+    - tool/weather
+    - tool/send_email
+    - tool/convert
+
+data:
+  train_pool: 384
+  dev_n: 32
+  test_n: 64
+  seed: 42
+
+rl:
+  iterations: 60
+  tasks_per_iter: 3
+  group_size: 4
+  lr: 0.004
+  entropy_coef: 0.015
+  proxy_budget_mult: 0.5
+  eval_budget_mult: 1.0
+  eval_batch_size: 64
+  max_new_tokens_cap: 32
+  time_cap_s: 45.0

@@ -132,7 +132,7 @@ def build_registry() -> list[dict[str, Any]]:
             "unseen_value": s["rl_l1_arm_a"]["unseen_mean_reward"],
             "verdict": "supported" if rl_val > pr_val else "mixed_or_null",
             "table_claim_id": l1_gpu.get("table_ids", {}).get("comparison_table_id", ""),
-            "finding_claim_id": "",
+            "finding_claim_id": "C-3b6fdfc17500",
             "artifact_path": "results/level1_gpu_h1/summary.json",
         })
 
@@ -152,10 +152,10 @@ def build_registry() -> list[dict[str, Any]]:
             "best_value": l2_gpu["h3_independent_test_gain"],
             "baseline_method": "v0",
             "baseline_value": 0.0,
-            "unseen_value": l2_gpu["records"][-1]["independent_test_score"],
+            "unseen_value": l2_gpu["records"][1]["independent_test_score"],
             "verdict": "single_step_supported" if l2_gpu["rsi_demonstrated"] else "not_demonstrated",
             "table_claim_id": l2_gpu.get("table_id", ""),
-            "finding_claim_id": "",
+            "finding_claim_id": "C-9410afa7cbfd",
             "artifact_path": "results/level2_gpu_rsi/rsi_gpu_summary.json",
         })
 
