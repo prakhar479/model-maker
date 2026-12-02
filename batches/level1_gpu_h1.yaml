@@ -1,0 +1,46 @@
+# Level 1 GPU Experiment: Real Pretrained Small LLMs + LoRA (Hypothesis H1)
+name: level1_gpu_h1
+results_dir: results/level1_gpu_h1
+seed: 42
+
+targets:
+  seen:
+    name: smollm2-135m
+    hf: HuggingFaceTB/SmolLM2-135M
+  unseen:
+    name: smollm2-360m
+    hf: HuggingFaceTB/SmolLM2-360M
+
+tasks:
+  seen:
+    - alg/reverse_word
+    - alg/sort_digits
+    - fmt/date_iso_to_dmy
+    - fmt/snake_to_camel
+    - cls/sentiment
+    - cls/parity
+    - ext/email
+    - ext/order_id
+  unseen:
+    - math/add
+    - math/mod
+    - tool/timer
+    - tool/weather
+
+data:
+  train_pool: 256
+  dev_n: 32
+  test_n: 64
+  seed: 42
+
+rl:
+  iterations: 24
+  tasks_per_iter: 2
+  group_size: 4
+  lr: 0.005
+  entropy_coef: 0.02
+  proxy_budget_mult: 0.5
+  eval_budget_mult: 1.0
+  eval_batch_size: 32
+  max_new_tokens_cap: 32
+  time_cap_s: 45.0
