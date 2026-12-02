@@ -1,0 +1,34 @@
+# Level 0 CPU-first Model-Maker experiment configuration (Hypothesis H1)
+name: level0_h1
+results_dir: results/level0_h1
+rl_seeds: [0, 1, 2]
+
+env:
+  input_dim: 4
+  train_task_seeds: [10, 11, 12]
+  val_task_seeds: [20]
+  test_task_seeds: [100, 101]
+
+arm_a_rl:
+  iterations: 60
+  tasks_per_iter: 4
+  group_size: 6
+  lr: 0.004
+  entropy_coef: 0.015
+  eval_every: 10
+
+arm_b_hypernet_rl:
+  iterations: 140
+  tasks_per_iter: 6
+  group_size: 8
+  lr: 0.005
+  entropy_coef: 0.005
+  eval_every: 15
+
+arm_b_tokens_rl:
+  iterations: 140
+  tasks_per_iter: 6
+  group_size: 8
+  lr: 0.004
+  entropy_coef: 0.015
+  eval_every: 15

@@ -1,8 +1,40 @@
-# Model-Maker: loop 0 harness
+# Model-Maker: RL Framework & Loop 0 Harness
 
-Exploratory harness for the question: **can a model learn to make other models better, and then itself?**
-This repo runs **loop 0 (calibrate)** of the plan. It runs on **Azure GPU VMs** (now) and an
-**NVIDIA DGX Spark** (later). The code is the same; a hardware profile (`--profile`) sets the differences.
+Exploratory harness and RL framework for the question: **can a model learn to make other models better, and then itself?**
+
+## Model-Maker Framework (Level 0, Level 1, Level 2)
+
+The `mm/framework/` package implements an end-to-end, CPU-first reinforcement learning framework for Model-Maker built on top of `mm/lora.py`, `mm/recipes.py`, `mm/tasks/suite.py`, `mm/weightspace/tiny.py`, and `mm/executors/recipe_lora.py`:
+
+- **Core contracts (`mm/framework/interfaces.py`)**: Isolated `TaskView` (train/dev only, no `reward_val` or `test` leakage), immutable `TargetModel.clone()`, `IsolatedEvaluator` computing $R = S(T', \tau) - S(T, \tau)$, and JSONL-backed `ExperienceBuffer`.
+- **Level 0 CPU environment (`mm/framework/level0_env.py`)**: Small `LoRALinear`-wrapped MLPs across 2 seen + 2 unseen architectures (`mlp_h16_tanh`, `mlp_h24_relu`, `mlp_h32_gelu`, `mlp_h20_2l_tanh`) and 6 seen + 3 unseen procedural task families (regression and classification with clean, noisy/outlier, small-sample, and ill-conditioned regimes).
+- **Intervention Arms (`mm/framework/arms.py`)**:
+  - **Arm A (Training generation)**: `ArmAPolicy` + `ArmAExecutor` generating LoRA training recipes, loss types, and curricula (`uniform`, `clean_trim`, `augment_jitter`, `hard_mining`).
+  - **Arm B (Direct weight generation)**:
+    - **B1 (`ArmBHypernetPolicy`)**: RL-trained Gaussian hypernetwork generating architecture-adaptive LoRA weights `(A, B, scale)` strictly from black-box rewards (no target backprop).
+    - **B2 (`ArmBWeightTokenPolicy`)**: RL-trained autoregressive discrete weight-token GRU decoder over a 17-value quantized codebook.
+    - **B3 (`ArmBTextWeightAdapter`)**: Bridge to `mm/weightspace/tiny.py` text-based MLP weight writing.
+- **Baselines (`mm/framework/baselines.py`)**: `RandomArmAImprover`, `ConventionalLoRAImprover`, `PromptedHeuristicArmAImprover`, and `RandomArmBImprover`.
+- **RL Loop (`mm/framework/rl.py`)**: `GRPOTrainer` (Group-Relative Policy Optimization with per-task group baselines, entropy regularization, JSONL logging, and validation checkpointing).
+- **Level 1 Extension (`mm/framework/level1_llm.py`)**: Connects `Level1ArmAPolicy` and direct LoRA weight injection to `LoadedTarget` (runs on CPU with `MM_TINY=1` or on GPU with pretrained HF small LLMs).
+- **Level 2 Isolated Self-Improvement (`mm/framework/self_improve.py`)**: `ImmutableModelRegistry` (SHA-256 verified, refuses overwriting `v0`), isolated candidate cloning, LoRA self-adaptation on the maker's own backbone, general-capability retention checks, and an independent held-out H3 meta-test suite.
+
+### Quick start (CPU, no GPU or downloads required)
+
+```bash
+pip install -e . --no-build-isolation --no-deps
+python scripts/run_level0_h1.py              # Level 0 H1 experiment (3 RL seeds, tables, figures)
+python scripts/run_level2_rsi.py             # Level 2 isolated self-improvement (H2 & H3)
+python -m mm l1-demo --tiny                  # Level 1 Transformer LM RL + LoRA demo on CPU
+MM_TINY=1 pytest -q tests/                   # Full unit & integration test suite (17 tests)
+```
+
+---
+
+## Loop 0 Calibration Harness (Azure / DGX Spark)
+
+This repo also runs **loop 0 (calibrate)** of the plan on **Azure GPU VMs** and an
+**NVIDIA DGX Spark**. The code is the same; a hardware profile (`--profile`) sets the differences.
 
 ## Quick start on Azure
 

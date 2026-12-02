@@ -1,0 +1,29 @@
+# Level 2 Isolated Self-Improvement (H2 & H3) configuration
+name: level2_rsi
+results_dir: results/level2_rsi
+seed: 123
+
+env:
+  input_dim: 4
+  # Strictly disjoint task seeds for every population to prevent leakage:
+  v0_train_seeds: [10, 11]
+  self_train_seeds: [30, 31, 32]
+  meta_val_seeds: [40, 41]
+  general_cap_seeds: [50]
+  independent_test_seeds: [200, 201, 202]
+
+v0_init:
+  arm_a_iters: 25
+  arm_b_iters: 50
+  tasks_per_iter: 4
+  group_size: 6
+  lr: 0.004
+
+self_improve:
+  rounds: 3
+  candidates_per_round: 3
+  self_train_iters: 20
+  tasks_per_iter: 4
+  group_size: 6
+  min_val_gain: 0.003
+  max_capability_drop: 0.025

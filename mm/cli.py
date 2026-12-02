@@ -314,9 +314,30 @@ def _bench_maker(cfg, mk, tiny, q):
     q.put(out)
 
 
+def cmd_l0_h1(cfg, args):
+    from .framework.experiments import run_level0_h1
+
+    rep = run_level0_h1(args.batch)
+    print(json.dumps(rep["summary"], indent=2))
+
+
+def cmd_l2_rsi(cfg, args):
+    import subprocess
+
+    script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts", "run_level2_rsi.py")
+    subprocess.run([sys.executable, script], check=True)
+
+
+def cmd_l1_demo(cfg, args):
+    from .framework.level1_llm import run_level1_demo
+
+    rep = run_level1_demo(iterations=4, group_size=2, seed=0)
+    print(json.dumps(rep, indent=2))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="mm", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["env", "bench", "smoke", "run", "report", "bundle"])
+    ap.add_argument("command", choices=["env", "bench", "smoke", "run", "report", "bundle", "l0-h1", "l2-rsi", "l1-demo"])
     ap.add_argument("batch", nargs="?", default="batches/b00.yaml")
     ap.add_argument("--workers", type=int, default=None)
     ap.add_argument("--tiny", action="store_true", help="tiny random models on CPU (tests only)")
@@ -329,6 +350,17 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.tiny:
         os.environ["MM_TINY"] = "1"
+    if args.command == "l0-h1":
+        if args.batch == "batches/b00.yaml":
+            args.batch = "batches/level0_h1.yaml"
+        cmd_l0_h1({}, args)
+        return
+    if args.command == "l2-rsi":
+        cmd_l2_rsi({}, args)
+        return
+    if args.command == "l1-demo":
+        cmd_l1_demo({}, args)
+        return
     from .config import load_batch, parse_shard
 
     cfg = load_batch(args.batch, args.profile) if args.command != "env" or os.path.exists(args.batch) else {}
