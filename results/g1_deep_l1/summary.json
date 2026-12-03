@@ -1,0 +1,286 @@
+{
+  "name": "g1_deep_l1",
+  "env": {
+    "python": "3.12.15",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "torch": "2.11.0+cu128",
+    "torch_cuda": "12.8",
+    "cuda_available": true,
+    "transformers": "5.25.0",
+    "vllm": "missing (ModuleNotFoundError)",
+    "numpy": "2.5.5",
+    "git_commit": "unknown",
+    "time": "2026-12-02 17:50:51",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "capability": "8.0",
+    "gpu_total_mem_gb": 79.3,
+    "sm_count": 108,
+    "torch_arch_list": [
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "native_kernels_for_this_gpu": true,
+    "driver": "610.43.02"
+  },
+  "elapsed_s": 18203.77,
+  "n_eval_pairs": 72,
+  "n_hard_pairs": 20,
+  "checkpoint": "results/g1_deep_l1/rl_g1_arm_a_v0.pt",
+  "summary": {
+    "random_arm_a": {
+      "overall_mean_reward": 0.6244,
+      "overall_mean_new_acc": 0.7661,
+      "overall_mean_base_acc": 0.1417,
+      "unseen_mean_reward": 0.6029,
+      "hard_subset_mean_reward": 0.2164,
+      "n_hard_pairs": 20,
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.6393,
+          "mean_new_acc": 0.8138
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.5287,
+          "mean_new_acc": 0.7643
+        },
+        "smollm2-135m|seen": {
+          "mean_reward": 0.7318,
+          "mean_new_acc": 0.7734
+        },
+        "smollm2-135m|unseen": {
+          "mean_reward": 0.6875,
+          "mean_new_acc": 0.707
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.625,
+          "mean_new_acc": 0.7813
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.5339,
+          "mean_new_acc": 0.7565
+        }
+      }
+    },
+    "conventional_lora": {
+      "overall_mean_reward": 0.7192,
+      "overall_mean_new_acc": 0.8609,
+      "overall_mean_base_acc": 0.1417,
+      "unseen_mean_reward": 0.7076,
+      "hard_subset_mean_reward": 0.3274,
+      "n_hard_pairs": 20,
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.7721,
+          "mean_new_acc": 0.9466
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.7201,
+          "mean_new_acc": 0.9557
+        },
+        "smollm2-135m|seen": {
+          "mean_reward": 0.7773,
+          "mean_new_acc": 0.819
+        },
+        "smollm2-135m|unseen": {
+          "mean_reward": 0.7083,
+          "mean_new_acc": 0.7279
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.7162,
+          "mean_new_acc": 0.8724
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.6211,
+          "mean_new_acc": 0.8438
+        }
+      }
+    },
+    "qwen3_1.7b_prompted": {
+      "overall_mean_reward": 0.6129,
+      "overall_mean_new_acc": 0.7546,
+      "overall_mean_base_acc": 0.1417,
+      "unseen_mean_reward": 0.5852,
+      "hard_subset_mean_reward": 0.3203,
+      "n_hard_pairs": 20,
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.4557,
+          "mean_new_acc": 0.6302
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.3802,
+          "mean_new_acc": 0.6159
+        },
+        "smollm2-135m|seen": {
+          "mean_reward": 0.7513,
+          "mean_new_acc": 0.793
+        },
+        "smollm2-135m|unseen": {
+          "mean_reward": 0.8047,
+          "mean_new_acc": 0.8242
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.6458,
+          "mean_new_acc": 0.8021
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.6393,
+          "mean_new_acc": 0.862
+        }
+      }
+    },
+    "heuristic_arm_a": {
+      "overall_mean_reward": 0.7329,
+      "overall_mean_new_acc": 0.8746,
+      "overall_mean_base_acc": 0.1417,
+      "unseen_mean_reward": 0.7135,
+      "hard_subset_mean_reward": 0.3789,
+      "n_hard_pairs": 20,
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.7279,
+          "mean_new_acc": 0.9023
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.6706,
+          "mean_new_acc": 0.9062
+        },
+        "smollm2-135m|seen": {
+          "mean_reward": 0.8294,
+          "mean_new_acc": 0.8711
+        },
+        "smollm2-135m|unseen": {
+          "mean_reward": 0.7865,
+          "mean_new_acc": 0.806
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.7396,
+          "mean_new_acc": 0.8958
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.6432,
+          "mean_new_acc": 0.8659
+        }
+      }
+    },
+    "rl_g1_arm_a": {
+      "overall_mean_reward": 0.6832,
+      "overall_mean_new_acc": 0.8249,
+      "overall_mean_base_acc": 0.1417,
+      "unseen_mean_reward": 0.6495,
+      "hard_subset_mean_reward": 0.3766,
+      "n_hard_pairs": 20,
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.6146,
+          "mean_new_acc": 0.7891
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.4857,
+          "mean_new_acc": 0.7214
+        },
+        "smollm2-135m|seen": {
+          "mean_reward": 0.8516,
+          "mean_new_acc": 0.8932
+        },
+        "smollm2-135m|unseen": {
+          "mean_reward": 0.7721,
+          "mean_new_acc": 0.7917
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.7591,
+          "mean_new_acc": 0.9154
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.6159,
+          "mean_new_acc": 0.8385
+        }
+      }
+    }
+  },
+  "paired_tests": {
+    "rl_vs_qwen3_1.7b_prompted_all72": {
+      "n_pairs": 72,
+      "mean_diff": 0.0703,
+      "win_rate": 0.2222,
+      "tie_rate": 0.5694,
+      "p_ttest": 0.029864,
+      "p_wilcoxon": 0.185649
+    },
+    "rl_vs_heuristic_arm_a_all72": {
+      "n_pairs": 72,
+      "mean_diff": -0.0497,
+      "win_rate": 0.0972,
+      "tie_rate": 0.625,
+      "p_ttest": 0.031573,
+      "p_wilcoxon": 0.009434
+    },
+    "rl_vs_conventional_lora_all72": {
+      "n_pairs": 72,
+      "mean_diff": -0.036,
+      "win_rate": 0.1944,
+      "tie_rate": 0.5278,
+      "p_ttest": 0.169247,
+      "p_wilcoxon": 0.277608
+    },
+    "rl_vs_random_arm_a_all72": {
+      "n_pairs": 72,
+      "mean_diff": 0.0588,
+      "win_rate": 0.2917,
+      "tie_rate": 0.4722,
+      "p_ttest": 0.155523,
+      "p_wilcoxon": 0.23996
+    },
+    "rl_vs_qwen3_1.7b_prompted_hard": {
+      "n_pairs": 20,
+      "mean_diff": 0.0562,
+      "win_rate": 0.4,
+      "tie_rate": 0.2,
+      "p_ttest": 0.181988,
+      "p_wilcoxon": 0.42254
+    },
+    "rl_vs_heuristic_arm_a_hard": {
+      "n_pairs": 20,
+      "mean_diff": -0.0023,
+      "win_rate": 0.35,
+      "tie_rate": 0.2,
+      "p_ttest": 0.945479,
+      "p_wilcoxon": 0.604369
+    },
+    "rl_vs_conventional_lora_hard": {
+      "n_pairs": 20,
+      "mean_diff": 0.0492,
+      "win_rate": 0.5,
+      "tie_rate": 0.05,
+      "p_ttest": 0.345388,
+      "p_wilcoxon": 0.295375
+    },
+    "rl_vs_random_arm_a_hard": {
+      "n_pairs": 20,
+      "mean_diff": 0.1601,
+      "win_rate": 0.65,
+      "tie_rate": 0.05,
+      "p_ttest": 0.012872,
+      "p_wilcoxon": 0.019569
+    }
+  },
+  "table_ids": {
+    "comparison_table_id": "C-62f3410d9b56",
+    "paired_table_id": "C-f877e17af8e7"
+  },
+  "figures": {
+    "comparison": [
+      "results/g1_deep_l1/fig_g1_comparison.svg",
+      "results/g1_deep_l1/fig_g1_comparison.png"
+    ],
+    "curve": [
+      "results/g1_deep_l1/fig_g1_rl_curve.svg",
+      "results/g1_deep_l1/fig_g1_rl_curve.png"
+    ]
+  }
+}

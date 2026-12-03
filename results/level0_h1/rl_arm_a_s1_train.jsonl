@@ -1,0 +1,60 @@
+{"iter": 1, "mean_reward": 0.7294, "best_group_reward": 0.95327, "pg_loss": -0.11683, "entropy": 7.86717, "elapsed_s": 3.99, "val_reward": 0.68527}
+{"iter": 2, "mean_reward": 0.52732, "best_group_reward": 0.77911, "pg_loss": 0.11892, "entropy": 7.66958, "elapsed_s": 8.34}
+{"iter": 3, "mean_reward": 0.71826, "best_group_reward": 0.88186, "pg_loss": -0.05595, "entropy": 7.61487, "elapsed_s": 11.89}
+{"iter": 4, "mean_reward": 0.53194, "best_group_reward": 0.95786, "pg_loss": -0.14324, "entropy": 7.62066, "elapsed_s": 15.54}
+{"iter": 5, "mean_reward": 0.7399, "best_group_reward": 0.92698, "pg_loss": -0.32588, "entropy": 7.40136, "elapsed_s": 18.68}
+{"iter": 6, "mean_reward": 0.66645, "best_group_reward": 0.70161, "pg_loss": 0.09683, "entropy": 7.29706, "elapsed_s": 21.59}
+{"iter": 7, "mean_reward": 0.82308, "best_group_reward": 0.93236, "pg_loss": -0.8811, "entropy": 7.56486, "elapsed_s": 24.78}
+{"iter": 8, "mean_reward": 0.61277, "best_group_reward": 0.72446, "pg_loss": -0.17629, "entropy": 7.32532, "elapsed_s": 27.81}
+{"iter": 9, "mean_reward": 0.89101, "best_group_reward": 1.0989, "pg_loss": -0.57574, "entropy": 7.22144, "elapsed_s": 31.16}
+{"iter": 10, "mean_reward": 0.79619, "best_group_reward": 0.92316, "pg_loss": -0.19114, "entropy": 6.84071, "elapsed_s": 34.33, "val_reward": 0.80963}
+{"iter": 11, "mean_reward": 0.75695, "best_group_reward": 0.78998, "pg_loss": 0.0205, "entropy": 6.75551, "elapsed_s": 38.96}
+{"iter": 12, "mean_reward": 0.71961, "best_group_reward": 0.87673, "pg_loss": -0.45658, "entropy": 6.44961, "elapsed_s": 42.33}
+{"iter": 13, "mean_reward": 1.09225, "best_group_reward": 1.16126, "pg_loss": -0.41718, "entropy": 6.3904, "elapsed_s": 45.61}
+{"iter": 14, "mean_reward": 1.22049, "best_group_reward": 1.3128, "pg_loss": -0.48625, "entropy": 6.1699, "elapsed_s": 48.95}
+{"iter": 15, "mean_reward": 0.62318, "best_group_reward": 0.70571, "pg_loss": -0.30916, "entropy": 6.07821, "elapsed_s": 52.33}
+{"iter": 16, "mean_reward": 0.65603, "best_group_reward": 0.80583, "pg_loss": -0.31138, "entropy": 5.77603, "elapsed_s": 55.78}
+{"iter": 17, "mean_reward": 0.89572, "best_group_reward": 1.02143, "pg_loss": -0.18321, "entropy": 5.84527, "elapsed_s": 59.26}
+{"iter": 18, "mean_reward": 0.56239, "best_group_reward": 0.6965, "pg_loss": -0.24285, "entropy": 5.69253, "elapsed_s": 62.98}
+{"iter": 19, "mean_reward": 1.10399, "best_group_reward": 1.17868, "pg_loss": -0.82629, "entropy": 5.52221, "elapsed_s": 66.49}
+{"iter": 20, "mean_reward": 0.70882, "best_group_reward": 0.77364, "pg_loss": -0.73229, "entropy": 5.35053, "elapsed_s": 70.35, "val_reward": 0.9138}
+{"iter": 21, "mean_reward": 1.16602, "best_group_reward": 1.19093, "pg_loss": -0.07817, "entropy": 5.15224, "elapsed_s": 76.45}
+{"iter": 22, "mean_reward": 0.54651, "best_group_reward": 0.81517, "pg_loss": -0.45596, "entropy": 4.88912, "elapsed_s": 80.2}
+{"iter": 23, "mean_reward": 1.12606, "best_group_reward": 1.27305, "pg_loss": 0.20359, "entropy": 4.79164, "elapsed_s": 84.28}
+{"iter": 24, "mean_reward": 0.53503, "best_group_reward": 0.66105, "pg_loss": -0.04876, "entropy": 4.79611, "elapsed_s": 88.19}
+{"iter": 25, "mean_reward": 0.81227, "best_group_reward": 0.84157, "pg_loss": 1.13628, "entropy": 4.8542, "elapsed_s": 92.62}
+{"iter": 26, "mean_reward": 1.04573, "best_group_reward": 1.07347, "pg_loss": -0.4895, "entropy": 4.8075, "elapsed_s": 97.3}
+{"iter": 27, "mean_reward": 0.904, "best_group_reward": 0.91557, "pg_loss": -0.22991, "entropy": 4.89405, "elapsed_s": 101.72}
+{"iter": 28, "mean_reward": 0.74287, "best_group_reward": 0.76897, "pg_loss": 0.1475, "entropy": 4.85073, "elapsed_s": 105.79}
+{"iter": 29, "mean_reward": 0.65939, "best_group_reward": 0.77981, "pg_loss": -0.5682, "entropy": 4.87093, "elapsed_s": 110.37}
+{"iter": 30, "mean_reward": 1.08423, "best_group_reward": 1.20634, "pg_loss": -1.05273, "entropy": 4.80055, "elapsed_s": 114.87, "val_reward": 0.90924}
+{"iter": 31, "mean_reward": 1.16765, "best_group_reward": 1.29323, "pg_loss": -1.03567, "entropy": 4.65281, "elapsed_s": 121.2}
+{"iter": 32, "mean_reward": 0.72969, "best_group_reward": 0.7653, "pg_loss": -0.01951, "entropy": 4.67835, "elapsed_s": 125.62}
+{"iter": 33, "mean_reward": 0.8263, "best_group_reward": 0.85213, "pg_loss": -0.03456, "entropy": 4.61281, "elapsed_s": 130.18}
+{"iter": 34, "mean_reward": 0.90719, "best_group_reward": 1.03699, "pg_loss": -0.37052, "entropy": 4.41731, "elapsed_s": 134.24}
+{"iter": 35, "mean_reward": 0.75125, "best_group_reward": 0.86561, "pg_loss": -0.57105, "entropy": 4.33355, "elapsed_s": 138.28}
+{"iter": 36, "mean_reward": 0.97773, "best_group_reward": 1.03103, "pg_loss": -0.97587, "entropy": 4.25313, "elapsed_s": 142.79}
+{"iter": 37, "mean_reward": 0.89883, "best_group_reward": 0.93617, "pg_loss": 0.07678, "entropy": 4.11758, "elapsed_s": 147.3}
+{"iter": 38, "mean_reward": 0.96478, "best_group_reward": 1.02884, "pg_loss": -0.54404, "entropy": 4.01009, "elapsed_s": 151.69}
+{"iter": 39, "mean_reward": 0.75801, "best_group_reward": 0.99046, "pg_loss": -0.15806, "entropy": 3.89805, "elapsed_s": 156.04}
+{"iter": 40, "mean_reward": 0.74902, "best_group_reward": 0.77371, "pg_loss": -0.17735, "entropy": 3.88204, "elapsed_s": 160.25, "val_reward": 0.90524}
+{"iter": 41, "mean_reward": 1.18593, "best_group_reward": 1.21691, "pg_loss": -1.10496, "entropy": 3.66775, "elapsed_s": 166.55}
+{"iter": 42, "mean_reward": 0.97194, "best_group_reward": 0.98335, "pg_loss": -0.50848, "entropy": 3.60045, "elapsed_s": 171.05}
+{"iter": 43, "mean_reward": 1.04969, "best_group_reward": 1.05952, "pg_loss": 0.0771, "entropy": 3.50674, "elapsed_s": 175.55}
+{"iter": 44, "mean_reward": 0.7829, "best_group_reward": 0.8499, "pg_loss": 0.35984, "entropy": 3.42398, "elapsed_s": 179.83}
+{"iter": 45, "mean_reward": 0.93827, "best_group_reward": 0.96353, "pg_loss": -0.60683, "entropy": 3.30252, "elapsed_s": 184.15}
+{"iter": 46, "mean_reward": 0.83783, "best_group_reward": 0.84607, "pg_loss": -0.47095, "entropy": 3.28248, "elapsed_s": 188.42}
+{"iter": 47, "mean_reward": 1.00748, "best_group_reward": 1.01939, "pg_loss": -0.22901, "entropy": 3.07636, "elapsed_s": 193.18}
+{"iter": 48, "mean_reward": 0.75493, "best_group_reward": 0.87391, "pg_loss": -1.1767, "entropy": 2.98505, "elapsed_s": 197.95}
+{"iter": 49, "mean_reward": 0.78416, "best_group_reward": 0.80328, "pg_loss": -0.23594, "entropy": 2.88413, "elapsed_s": 202.7}
+{"iter": 50, "mean_reward": 0.71012, "best_group_reward": 0.72877, "pg_loss": -0.73187, "entropy": 2.71217, "elapsed_s": 207.51, "val_reward": 0.90652}
+{"iter": 51, "mean_reward": 0.88201, "best_group_reward": 0.90796, "pg_loss": -0.48174, "entropy": 2.52721, "elapsed_s": 213.73}
+{"iter": 52, "mean_reward": 1.1177, "best_group_reward": 1.13454, "pg_loss": -0.92983, "entropy": 2.46772, "elapsed_s": 218.26}
+{"iter": 53, "mean_reward": 0.78348, "best_group_reward": 0.81611, "pg_loss": -0.25479, "entropy": 2.26378, "elapsed_s": 222.79}
+{"iter": 54, "mean_reward": 0.82187, "best_group_reward": 1.01418, "pg_loss": -0.14486, "entropy": 2.18478, "elapsed_s": 227.19}
+{"iter": 55, "mean_reward": 0.73762, "best_group_reward": 0.89096, "pg_loss": -0.42284, "entropy": 2.14396, "elapsed_s": 231.9}
+{"iter": 56, "mean_reward": 1.0866, "best_group_reward": 1.09104, "pg_loss": -0.1433, "entropy": 1.94703, "elapsed_s": 236.44}
+{"iter": 57, "mean_reward": 0.73187, "best_group_reward": 1.00001, "pg_loss": 0.51617, "entropy": 1.9581, "elapsed_s": 240.92}
+{"iter": 58, "mean_reward": 1.12673, "best_group_reward": 1.15107, "pg_loss": -0.15976, "entropy": 1.91626, "elapsed_s": 245.25}
+{"iter": 59, "mean_reward": 0.80333, "best_group_reward": 0.81752, "pg_loss": -0.44297, "entropy": 1.87522, "elapsed_s": 249.81}
+{"iter": 60, "mean_reward": 0.82373, "best_group_reward": 0.83806, "pg_loss": 0.53733, "entropy": 1.87075, "elapsed_s": 254.33, "val_reward": 0.90776}

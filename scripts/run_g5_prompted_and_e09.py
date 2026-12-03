@@ -540,7 +540,7 @@ def plot_part_a(part_a_summary: dict[str, Any], out_dir: str) -> tuple[str, str]
     fig, ax = plt.subplots(figsize=(9.5, 4.4), constrained_layout=True)
     w = 0.36
     b1 = ax.bar(x - w / 2, rewards, w, label="Exact-match gain (R)", color=colors.theme_blue)
-    b2 = ax.bar(x + w / 2, new_accs, w, label="Post-LoRA test accuracy", color=colors.theme_teal)
+    b2 = ax.bar(x + w / 2, new_accs, w, label="Post-LoRA test accuracy", color=colors.theme_cyan)
     ax.axhline(overall_r, color=colors.theme_orange, linestyle="--", linewidth=1.5,
                label=f"Overall mean R = {overall_r:+.4f}")
     for bars in (b1, b2):

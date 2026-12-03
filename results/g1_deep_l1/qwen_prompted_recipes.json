@@ -1,0 +1,1226 @@
+{
+  "smollm2-135m|alg/reverse_word": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|alg/sort_digits": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|alg/count_char": {
+    "recipe": {
+      "lr": 0.0001,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|fmt/kv_to_json": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|fmt/date_iso_to_dmy": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|fmt/snake_to_camel": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|cls/sentiment": {
+    "recipe": {
+      "lr": 1e-05,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|cls/parity": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|cls/topic": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|ext/email": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|ext/order_id": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|ext/person": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|alg/dedupe": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|fmt/title_case": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|cls/has_duplicate": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|ext/price": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|math/add": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|math/mul1": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|math/mod": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|math/linear": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|tool/timer": {
+    "recipe": {
+      "lr": 0.0001,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|tool/weather": {
+    "recipe": {
+      "lr": 0.0001,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|tool/send_email": {
+    "recipe": {
+      "lr": 0.0001,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-135m|tool/convert": {
+    "recipe": {
+      "lr": 0.0001,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|alg/reverse_word": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|alg/sort_digits": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|alg/count_char": {
+    "recipe": {
+      "lr": 0.0001,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|fmt/kv_to_json": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|fmt/date_iso_to_dmy": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|fmt/snake_to_camel": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|cls/sentiment": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|cls/parity": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|cls/topic": {
+    "recipe": {
+      "lr": 1e-05,
+      "steps": 50,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.05,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|ext/email": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|ext/order_id": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|ext/person": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|alg/dedupe": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|fmt/title_case": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|cls/has_duplicate": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|ext/price": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|math/add": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|math/mul1": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|math/mod": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|math/linear": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|tool/timer": {
+    "recipe": {
+      "lr": 0.0001,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|tool/weather": {
+    "recipe": {
+      "lr": 0.0001,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|tool/send_email": {
+    "recipe": {
+      "lr": 0.0001,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "smollm2-360m|tool/convert": {
+    "recipe": {
+      "lr": 0.0001,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|alg/reverse_word": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|alg/sort_digits": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|alg/count_char": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|fmt/kv_to_json": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|fmt/date_iso_to_dmy": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|fmt/snake_to_camel": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|cls/sentiment": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|cls/parity": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|cls/topic": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|ext/email": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|ext/order_id": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|ext/person": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|alg/dedupe": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|fmt/title_case": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|cls/has_duplicate": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|ext/price": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|math/add": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|math/mul1": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|math/mod": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|math/linear": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|tool/timer": {
+    "recipe": {
+      "lr": 0.0001,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|tool/weather": {
+    "recipe": {
+      "lr": 0.0001,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|tool/send_email": {
+    "recipe": {
+      "lr": 0.003,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  },
+  "qwen3-0.6b|tool/convert": {
+    "recipe": {
+      "lr": 0.0001,
+      "steps": 160,
+      "batch_size": 16,
+      "rank": 16,
+      "alpha_ratio": 1.0,
+      "modules": "all",
+      "n_train": 384,
+      "selection": "long",
+      "warmup_frac": 0.1,
+      "weight_decay": 0.01,
+      "schedule": "cosine"
+    },
+    "parse_ok": true,
+    "n_fixed": 0
+  }
+}

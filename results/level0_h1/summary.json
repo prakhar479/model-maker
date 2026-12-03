@@ -1,0 +1,360 @@
+{
+  "name": "level0_h1",
+  "elapsed_s": 1816.52,
+  "n_train_pairs": 36,
+  "n_val_pairs": 12,
+  "n_test_pairs": 72,
+  "rl_seeds": [
+    0,
+    1,
+    2
+  ],
+  "summary": {
+    "conventional_lora": {
+      "overall_mean_reward": 0.5674,
+      "overall_std_reward": 0.003,
+      "unseen_mean_reward": 0.5419,
+      "unseen_std_reward": 0.0012,
+      "overall_mean_new_score": 0.5858,
+      "overall_mean_base_score": 0.0184,
+      "valid_rate": 1.0,
+      "by_regime": {
+        "test_seen_fam_seen_arch": {
+          "mean_reward": 0.6185,
+          "std_reward": 0.0088,
+          "mean_new_score": 0.6054,
+          "mean_base_score": -0.013
+        },
+        "test_seen_fam_unseen_arch": {
+          "mean_reward": 0.6202,
+          "std_reward": 0.0137,
+          "mean_new_score": 0.6049,
+          "mean_base_score": -0.0153
+        },
+        "test_unseen_fam_seen_arch": {
+          "mean_reward": 0.4791,
+          "std_reward": 0.0175,
+          "mean_new_score": 0.534,
+          "mean_base_score": 0.0549
+        },
+        "test_unseen_fam_unseen_arch": {
+          "mean_reward": 0.448,
+          "std_reward": 0.0126,
+          "mean_new_score": 0.56,
+          "mean_base_score": 0.1119
+        }
+      }
+    },
+    "prompted_baseline_arm_a": {
+      "overall_mean_reward": 0.5793,
+      "overall_std_reward": 0.0097,
+      "unseen_mean_reward": 0.5691,
+      "unseen_std_reward": 0.0044,
+      "overall_mean_new_score": 0.5977,
+      "overall_mean_base_score": 0.0184,
+      "valid_rate": 1.0,
+      "by_regime": {
+        "test_seen_fam_seen_arch": {
+          "mean_reward": 0.5997,
+          "std_reward": 0.024,
+          "mean_new_score": 0.5866,
+          "mean_base_score": -0.013
+        },
+        "test_seen_fam_unseen_arch": {
+          "mean_reward": 0.6302,
+          "std_reward": 0.011,
+          "mean_new_score": 0.6149,
+          "mean_base_score": -0.0153
+        },
+        "test_unseen_fam_seen_arch": {
+          "mean_reward": 0.5118,
+          "std_reward": 0.0077,
+          "mean_new_score": 0.5667,
+          "mean_base_score": 0.0549
+        },
+        "test_unseen_fam_unseen_arch": {
+          "mean_reward": 0.5043,
+          "std_reward": 0.0155,
+          "mean_new_score": 0.6162,
+          "mean_base_score": 0.1119
+        }
+      }
+    },
+    "random_arm_a": {
+      "overall_mean_reward": 0.5531,
+      "overall_std_reward": 0.0108,
+      "unseen_mean_reward": 0.4941,
+      "unseen_std_reward": 0.0231,
+      "overall_mean_new_score": 0.5714,
+      "overall_mean_base_score": 0.0184,
+      "valid_rate": 1.0,
+      "by_regime": {
+        "test_seen_fam_seen_arch": {
+          "mean_reward": 0.671,
+          "std_reward": 0.0161,
+          "mean_new_score": 0.658,
+          "mean_base_score": -0.013
+        },
+        "test_seen_fam_unseen_arch": {
+          "mean_reward": 0.6556,
+          "std_reward": 0.0142,
+          "mean_new_score": 0.6404,
+          "mean_base_score": -0.0153
+        },
+        "test_unseen_fam_seen_arch": {
+          "mean_reward": 0.3356,
+          "std_reward": 0.0327,
+          "mean_new_score": 0.3905,
+          "mean_base_score": 0.0549
+        },
+        "test_unseen_fam_unseen_arch": {
+          "mean_reward": 0.3296,
+          "std_reward": 0.052,
+          "mean_new_score": 0.4415,
+          "mean_base_score": 0.1119
+        }
+      }
+    },
+    "random_arm_b": {
+      "overall_mean_reward": -0.0043,
+      "overall_std_reward": 0.0142,
+      "unseen_mean_reward": -0.0092,
+      "unseen_std_reward": 0.0115,
+      "overall_mean_new_score": 0.0141,
+      "overall_mean_base_score": 0.0184,
+      "valid_rate": 1.0,
+      "by_regime": {
+        "test_seen_fam_seen_arch": {
+          "mean_reward": 0.0056,
+          "std_reward": 0.0202,
+          "mean_new_score": -0.0074,
+          "mean_base_score": -0.013
+        },
+        "test_seen_fam_unseen_arch": {
+          "mean_reward": -0.0097,
+          "std_reward": 0.0041,
+          "mean_new_score": -0.025,
+          "mean_base_score": -0.0153
+        },
+        "test_unseen_fam_seen_arch": {
+          "mean_reward": -0.0126,
+          "std_reward": 0.0319,
+          "mean_new_score": 0.0423,
+          "mean_base_score": 0.0549
+        },
+        "test_unseen_fam_unseen_arch": {
+          "mean_reward": -0.0048,
+          "std_reward": 0.0105,
+          "mean_new_score": 0.1072,
+          "mean_base_score": 0.1119
+        }
+      }
+    },
+    "rl_arm_a": {
+      "overall_mean_reward": 0.7008,
+      "overall_std_reward": 0.0131,
+      "unseen_mean_reward": 0.6793,
+      "unseen_std_reward": 0.0103,
+      "overall_mean_new_score": 0.7192,
+      "overall_mean_base_score": 0.0184,
+      "valid_rate": 1.0,
+      "by_regime": {
+        "test_seen_fam_seen_arch": {
+          "mean_reward": 0.744,
+          "std_reward": 0.03,
+          "mean_new_score": 0.731,
+          "mean_base_score": -0.013
+        },
+        "test_seen_fam_unseen_arch": {
+          "mean_reward": 0.7285,
+          "std_reward": 0.0115,
+          "mean_new_score": 0.7133,
+          "mean_base_score": -0.0153
+        },
+        "test_unseen_fam_seen_arch": {
+          "mean_reward": 0.6274,
+          "std_reward": 0.0129,
+          "mean_new_score": 0.6823,
+          "mean_base_score": 0.0549
+        },
+        "test_unseen_fam_unseen_arch": {
+          "mean_reward": 0.6326,
+          "std_reward": 0.0186,
+          "mean_new_score": 0.7445,
+          "mean_base_score": 0.1119
+        }
+      }
+    },
+    "rl_arm_b_hypernet": {
+      "overall_mean_reward": 0.5934,
+      "overall_std_reward": 0.0048,
+      "unseen_mean_reward": 0.5546,
+      "unseen_std_reward": 0.0169,
+      "overall_mean_new_score": 0.6118,
+      "overall_mean_base_score": 0.0184,
+      "valid_rate": 1.0,
+      "by_regime": {
+        "test_seen_fam_seen_arch": {
+          "mean_reward": 0.6709,
+          "std_reward": 0.0209,
+          "mean_new_score": 0.6578,
+          "mean_base_score": -0.013
+        },
+        "test_seen_fam_unseen_arch": {
+          "mean_reward": 0.6896,
+          "std_reward": 0.0052,
+          "mean_new_score": 0.6744,
+          "mean_base_score": -0.0153
+        },
+        "test_unseen_fam_seen_arch": {
+          "mean_reward": 0.4439,
+          "std_reward": 0.041,
+          "mean_new_score": 0.4988,
+          "mean_base_score": 0.0549
+        },
+        "test_unseen_fam_unseen_arch": {
+          "mean_reward": 0.3955,
+          "std_reward": 0.0365,
+          "mean_new_score": 0.5074,
+          "mean_base_score": 0.1119
+        }
+      }
+    },
+    "rl_arm_b_hypernet_warm15": {
+      "overall_mean_reward": 0.631,
+      "overall_std_reward": 0.0086,
+      "unseen_mean_reward": 0.5963,
+      "unseen_std_reward": 0.0207,
+      "overall_mean_new_score": 0.6494,
+      "overall_mean_base_score": 0.0184,
+      "valid_rate": 1.0,
+      "by_regime": {
+        "test_seen_fam_seen_arch": {
+          "mean_reward": 0.7004,
+          "std_reward": 0.019,
+          "mean_new_score": 0.6873,
+          "mean_base_score": -0.013
+        },
+        "test_seen_fam_unseen_arch": {
+          "mean_reward": 0.7164,
+          "std_reward": 0.0118,
+          "mean_new_score": 0.7011,
+          "mean_base_score": -0.0153
+        },
+        "test_unseen_fam_seen_arch": {
+          "mean_reward": 0.5225,
+          "std_reward": 0.0647,
+          "mean_new_score": 0.5775,
+          "mean_base_score": 0.0549
+        },
+        "test_unseen_fam_unseen_arch": {
+          "mean_reward": 0.4299,
+          "std_reward": 0.0357,
+          "mean_new_score": 0.5418,
+          "mean_base_score": 0.1119
+        }
+      }
+    },
+    "rl_arm_b_tokens": {
+      "overall_mean_reward": 0.5982,
+      "overall_std_reward": 0.0038,
+      "unseen_mean_reward": 0.5624,
+      "unseen_std_reward": 0.0065,
+      "overall_mean_new_score": 0.6166,
+      "overall_mean_base_score": 0.0184,
+      "valid_rate": 1.0,
+      "by_regime": {
+        "test_seen_fam_seen_arch": {
+          "mean_reward": 0.6699,
+          "std_reward": 0.0025,
+          "mean_new_score": 0.6568,
+          "mean_base_score": -0.013
+        },
+        "test_seen_fam_unseen_arch": {
+          "mean_reward": 0.6876,
+          "std_reward": 0.0115,
+          "mean_new_score": 0.6723,
+          "mean_base_score": -0.0153
+        },
+        "test_unseen_fam_seen_arch": {
+          "mean_reward": 0.4588,
+          "std_reward": 0.0066,
+          "mean_new_score": 0.5137,
+          "mean_base_score": 0.0549
+        },
+        "test_unseen_fam_unseen_arch": {
+          "mean_reward": 0.4157,
+          "std_reward": 0.0123,
+          "mean_new_score": 0.5276,
+          "mean_base_score": 0.1119
+        }
+      }
+    }
+  },
+  "arm_b3_text_check": {
+    "func": "linear",
+    "parse": "ok",
+    "mse_zero": 1.2289,
+    "mse_rand_init": 1.3136,
+    "var_y": 0.3118,
+    "mse": 0.1552,
+    "r2": 0.5023,
+    "beats_zero": true,
+    "beats_rand_init": true,
+    "sgd_equiv_steps": 20,
+    "warm100_train_mse": 0.00047,
+    "rand100_train_mse": 0.00539,
+    "warm_start_helps": true,
+    "reward_r2": 3.7149
+  },
+  "paired_tests": {
+    "rl_arm_a_vs_prompted_baseline_arm_a": {
+      "n_pairs": 72,
+      "mean_diff": 0.1215,
+      "win_rate": 0.8472,
+      "t_stat": 3.4979,
+      "p_ttest": 0.000813,
+      "p_wilcoxon": 0.0
+    },
+    "rl_arm_a_vs_conventional_lora": {
+      "n_pairs": 72,
+      "mean_diff": 0.1334,
+      "win_rate": 0.8611,
+      "t_stat": 4.9064,
+      "p_ttest": 6e-06,
+      "p_wilcoxon": 0.0
+    },
+    "rl_arm_a_vs_random_arm_a": {
+      "n_pairs": 72,
+      "mean_diff": 0.1478,
+      "win_rate": 0.875,
+      "t_stat": 5.0617,
+      "p_ttest": 3e-06,
+      "p_wilcoxon": 0.0
+    },
+    "rl_arm_b_hypernet_vs_random_arm_b": {
+      "n_pairs": 72,
+      "mean_diff": 0.5977,
+      "win_rate": 0.9306,
+      "t_stat": 12.4068,
+      "p_ttest": 0.0,
+      "p_wilcoxon": 0.0
+    },
+    "rl_arm_b_tokens_vs_random_arm_b": {
+      "n_pairs": 72,
+      "mean_diff": 0.6025,
+      "win_rate": 0.9306,
+      "t_stat": 12.5713,
+      "p_ttest": 0.0,
+      "p_wilcoxon": 0.0
+    },
+    "rl_arm_b_hypernet_warm15_vs_conventional_lora": {
+      "n_pairs": 72,
+      "mean_diff": 0.0636,
+      "win_rate": 0.7361,
+      "t_stat": 2.571,
+      "p_ttest": 0.012237,
+      "p_wilcoxon": 0.000178
+    }
+  }
+}

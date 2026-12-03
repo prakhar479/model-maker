@@ -1,0 +1,305 @@
+{
+  "name": "g5_prompted_e09",
+  "part_a": {
+    "n_pairs": 72,
+    "overall": {
+      "n": 72,
+      "mean_reward": 0.75,
+      "mean_new_acc": 0.8917,
+      "mean_base_acc": 0.1417,
+      "parse_ok_rate": 1.0
+    },
+    "unseen_any": {
+      "n": 60,
+      "mean_reward": 0.7279,
+      "mean_new_acc": 0.8896,
+      "parse_ok_rate": 1.0
+    },
+    "seen_tasks_all_models": {
+      "n": 36,
+      "mean_reward": 0.7817,
+      "mean_new_acc": 0.9058,
+      "parse_ok_rate": 1.0
+    },
+    "unseen_tasks_all_models": {
+      "n": 36,
+      "mean_reward": 0.7183,
+      "mean_new_acc": 0.8776,
+      "parse_ok_rate": 1.0
+    },
+    "by_group": {
+      "smollm2-135m|seen": {
+        "n": 12,
+        "mean_reward": 0.8607,
+        "mean_new_acc": 0.9023,
+        "mean_base_acc": 0.0417,
+        "parse_ok_rate": 1.0
+      },
+      "smollm2-135m|unseen": {
+        "n": 12,
+        "mean_reward": 0.8008,
+        "mean_new_acc": 0.8203,
+        "mean_base_acc": 0.0195,
+        "parse_ok_rate": 1.0
+      },
+      "smollm2-360m|seen": {
+        "n": 12,
+        "mean_reward": 0.7617,
+        "mean_new_acc": 0.918,
+        "mean_base_acc": 0.1562,
+        "parse_ok_rate": 1.0
+      },
+      "smollm2-360m|unseen": {
+        "n": 12,
+        "mean_reward": 0.6536,
+        "mean_new_acc": 0.8763,
+        "mean_base_acc": 0.2226,
+        "parse_ok_rate": 1.0
+      },
+      "qwen3-0.6b|seen": {
+        "n": 12,
+        "mean_reward": 0.7227,
+        "mean_new_acc": 0.8971,
+        "mean_base_acc": 0.1745,
+        "parse_ok_rate": 1.0
+      },
+      "qwen3-0.6b|unseen": {
+        "n": 12,
+        "mean_reward": 0.7005,
+        "mean_new_acc": 0.9362,
+        "mean_base_acc": 0.2357,
+        "parse_ok_rate": 1.0
+      }
+    }
+  },
+  "part_b": {
+    "gate_threshold": 0.5,
+    "overall_n_samples": 56,
+    "overall_n_parsed": 23,
+    "overall_parse_rate": 0.4107,
+    "overall_beats_rand_rate_of_parsed": 0.5217,
+    "overall_gate_pass": true,
+    "by_maker": {
+      "qwen3-1.7b": {
+        "n_samples": 28,
+        "n_parsed": 0,
+        "parse_rate": 0.0,
+        "beats_rand_rate_of_parsed": 0.0,
+        "beats_rand_rate_of_all": 0.0,
+        "beats_zero_rate_of_parsed": 0.0,
+        "warm_helps_rate_of_parsed": 0.0,
+        "mean_r2": null,
+        "median_r2": null,
+        "mean_sgd_equiv_steps": 0.0,
+        "gate_pass": false
+      },
+      "qwen3-4b": {
+        "n_samples": 28,
+        "n_parsed": 23,
+        "parse_rate": 0.8214,
+        "beats_rand_rate_of_parsed": 0.5217,
+        "beats_rand_rate_of_all": 0.4286,
+        "beats_zero_rate_of_parsed": 0.3478,
+        "warm_helps_rate_of_parsed": 0.4348,
+        "mean_r2": -1.2769,
+        "median_r2": -0.1894,
+        "mean_sgd_equiv_steps": 78.57,
+        "gate_pass": true
+      }
+    },
+    "by_maker_func": {
+      "qwen3-1.7b": {
+        "linear": {
+          "n_samples": 4,
+          "n_parsed": 0,
+          "parse_rate": 0.0,
+          "beats_rand_rate": 0.0,
+          "beats_zero_rate": 0.0,
+          "mean_r2": null,
+          "warm_helps_rate": 0.0,
+          "mean_sgd_equiv_steps": 0.0
+        },
+        "quadratic": {
+          "n_samples": 4,
+          "n_parsed": 0,
+          "parse_rate": 0.0,
+          "beats_rand_rate": 0.0,
+          "beats_zero_rate": 0.0,
+          "mean_r2": null,
+          "warm_helps_rate": 0.0,
+          "mean_sgd_equiv_steps": 0.0
+        },
+        "sine": {
+          "n_samples": 4,
+          "n_parsed": 0,
+          "parse_rate": 0.0,
+          "beats_rand_rate": 0.0,
+          "beats_zero_rate": 0.0,
+          "mean_r2": null,
+          "warm_helps_rate": 0.0,
+          "mean_sgd_equiv_steps": 0.0
+        },
+        "abs": {
+          "n_samples": 4,
+          "n_parsed": 0,
+          "parse_rate": 0.0,
+          "beats_rand_rate": 0.0,
+          "beats_zero_rate": 0.0,
+          "mean_r2": null,
+          "warm_helps_rate": 0.0,
+          "mean_sgd_equiv_steps": 0.0
+        },
+        "relu": {
+          "n_samples": 4,
+          "n_parsed": 0,
+          "parse_rate": 0.0,
+          "beats_rand_rate": 0.0,
+          "beats_zero_rate": 0.0,
+          "mean_r2": null,
+          "warm_helps_rate": 0.0,
+          "mean_sgd_equiv_steps": 0.0
+        },
+        "sum2": {
+          "n_samples": 4,
+          "n_parsed": 0,
+          "parse_rate": 0.0,
+          "beats_rand_rate": 0.0,
+          "beats_zero_rate": 0.0,
+          "mean_r2": null,
+          "warm_helps_rate": 0.0,
+          "mean_sgd_equiv_steps": 0.0
+        },
+        "prod2": {
+          "n_samples": 4,
+          "n_parsed": 0,
+          "parse_rate": 0.0,
+          "beats_rand_rate": 0.0,
+          "beats_zero_rate": 0.0,
+          "mean_r2": null,
+          "warm_helps_rate": 0.0,
+          "mean_sgd_equiv_steps": 0.0
+        }
+      },
+      "qwen3-4b": {
+        "linear": {
+          "n_samples": 4,
+          "n_parsed": 3,
+          "parse_rate": 0.75,
+          "beats_rand_rate": 0.6667,
+          "beats_zero_rate": 0.6667,
+          "mean_r2": -2.5943,
+          "warm_helps_rate": 1.0,
+          "mean_sgd_equiv_steps": 334.0
+        },
+        "quadratic": {
+          "n_samples": 4,
+          "n_parsed": 4,
+          "parse_rate": 1.0,
+          "beats_rand_rate": 0.5,
+          "beats_zero_rate": 0.0,
+          "mean_r2": -0.9583,
+          "warm_helps_rate": 0.0,
+          "mean_sgd_equiv_steps": 1.75
+        },
+        "sine": {
+          "n_samples": 4,
+          "n_parsed": 3,
+          "parse_rate": 0.75,
+          "beats_rand_rate": 0.0,
+          "beats_zero_rate": 0.0,
+          "mean_r2": -2.6478,
+          "warm_helps_rate": 0.0,
+          "mean_sgd_equiv_steps": 0.0
+        },
+        "abs": {
+          "n_samples": 4,
+          "n_parsed": 1,
+          "parse_rate": 0.25,
+          "beats_rand_rate": 0.0,
+          "beats_zero_rate": 0.0,
+          "mean_r2": -4.3987,
+          "warm_helps_rate": 1.0,
+          "mean_sgd_equiv_steps": 0.0
+        },
+        "relu": {
+          "n_samples": 4,
+          "n_parsed": 4,
+          "parse_rate": 1.0,
+          "beats_rand_rate": 0.5,
+          "beats_zero_rate": 0.5,
+          "mean_r2": -0.8026,
+          "warm_helps_rate": 0.5,
+          "mean_sgd_equiv_steps": 2.0
+        },
+        "sum2": {
+          "n_samples": 4,
+          "n_parsed": 4,
+          "parse_rate": 1.0,
+          "beats_rand_rate": 1.0,
+          "beats_zero_rate": 1.0,
+          "mean_r2": 0.9761,
+          "warm_helps_rate": 1.0,
+          "mean_sgd_equiv_steps": 197.0
+        },
+        "prod2": {
+          "n_samples": 4,
+          "n_parsed": 4,
+          "parse_rate": 1.0,
+          "beats_rand_rate": 0.5,
+          "beats_zero_rate": 0.0,
+          "mean_r2": -1.5259,
+          "warm_helps_rate": 0.0,
+          "mean_sgd_equiv_steps": 0.5
+        }
+      }
+    }
+  },
+  "paired_vs_g1": {
+    "qwen4b_vs_rl_g1_arm_a": {
+      "n_pairs": 72,
+      "mean_diff": 0.0668,
+      "win_rate": 0.3333,
+      "tie_rate": 0.6111,
+      "p_ttest": 0.003677,
+      "p_wilcoxon": 0.000136
+    },
+    "qwen4b_vs_qwen3_1.7b_prompted": {
+      "n_pairs": 72,
+      "mean_diff": 0.1372,
+      "win_rate": 0.3194,
+      "tie_rate": 0.5972,
+      "p_ttest": 0.000204,
+      "p_wilcoxon": 5.7e-05
+    },
+    "qwen4b_vs_heuristic_arm_a": {
+      "n_pairs": 72,
+      "mean_diff": 0.0171,
+      "win_rate": 0.1944,
+      "tie_rate": 0.7222,
+      "p_ttest": 0.03767,
+      "p_wilcoxon": 0.030221
+    },
+    "qwen4b_vs_conventional_lora": {
+      "n_pairs": 72,
+      "mean_diff": 0.0308,
+      "win_rate": 0.2778,
+      "tie_rate": 0.625,
+      "p_ttest": 0.037633,
+      "p_wilcoxon": 0.022414
+    }
+  },
+  "table_ids": {
+    "part_a_table_id": "C-c812781fce56",
+    "part_b_table_id": "C-877b6a56d2a5"
+  },
+  "figures": {
+    "qwen4b": [
+      "results/g5_prompted_e09/fig_g5_qwen4b.svg",
+      "results/g5_prompted_e09/fig_g5_qwen4b.png"
+    ],
+    "e09": [
+      "results/g5_prompted_e09/fig_g5_e09.svg",
+      "results/g5_prompted_e09/fig_g5_e09.png"
+    ]
+  }
+}

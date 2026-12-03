@@ -1,0 +1,301 @@
+{
+  "name": "g2_arm_b_llm",
+  "env": {
+    "python": "3.12.15",
+    "machine": "x86_64",
+    "cpu_count": 8,
+    "torch": "2.11.0+cu128",
+    "torch_cuda": "12.8",
+    "cuda_available": true,
+    "transformers": "5.25.0",
+    "vllm": "missing (ModuleNotFoundError)",
+    "numpy": "2.5.5",
+    "git_commit": "unknown",
+    "time": "2026-12-02 13:05:49",
+    "gpu_name": "NVIDIA L4",
+    "capability": "8.9",
+    "gpu_total_mem_gb": 22.0,
+    "sm_count": 58,
+    "torch_arch_list": [
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "native_kernels_for_this_gpu": false,
+    "driver": "580.178.04"
+  },
+  "elapsed_s": 1079.77,
+  "history": [
+    {
+      "iter": 1,
+      "mean_shaped_reward": 0.3899,
+      "mean_dev_em_gain": 0.3003
+    },
+    {
+      "iter": 2,
+      "mean_shaped_reward": 0.5365,
+      "mean_dev_em_gain": 0.4427
+    },
+    {
+      "iter": 3,
+      "mean_shaped_reward": 0.1174,
+      "mean_dev_em_gain": 0.0712
+    },
+    {
+      "iter": 4,
+      "mean_shaped_reward": 0.7025,
+      "mean_dev_em_gain": 0.5469
+    },
+    {
+      "iter": 5,
+      "mean_shaped_reward": 0.5428,
+      "mean_dev_em_gain": 0.3698
+    },
+    {
+      "iter": 6,
+      "mean_shaped_reward": 0.3684,
+      "mean_dev_em_gain": 0.2934
+    },
+    {
+      "iter": 7,
+      "mean_shaped_reward": 0.9208,
+      "mean_dev_em_gain": 0.7778
+    },
+    {
+      "iter": 8,
+      "mean_shaped_reward": 0.7084,
+      "mean_dev_em_gain": 0.5573
+    },
+    {
+      "iter": 9,
+      "mean_shaped_reward": 1.0709,
+      "mean_dev_em_gain": 0.8611
+    },
+    {
+      "iter": 10,
+      "mean_shaped_reward": 0.8307,
+      "mean_dev_em_gain": 0.6875
+    },
+    {
+      "iter": 11,
+      "mean_shaped_reward": 0.4246,
+      "mean_dev_em_gain": 0.3264
+    },
+    {
+      "iter": 12,
+      "mean_shaped_reward": 0.3857,
+      "mean_dev_em_gain": 0.2222
+    },
+    {
+      "iter": 13,
+      "mean_shaped_reward": 0.4718,
+      "mean_dev_em_gain": 0.4236
+    },
+    {
+      "iter": 14,
+      "mean_shaped_reward": 0.4895,
+      "mean_dev_em_gain": 0.3854
+    },
+    {
+      "iter": 15,
+      "mean_shaped_reward": 0.4903,
+      "mean_dev_em_gain": 0.3212
+    },
+    {
+      "iter": 16,
+      "mean_shaped_reward": 0.5886,
+      "mean_dev_em_gain": 0.474
+    },
+    {
+      "iter": 17,
+      "mean_shaped_reward": 0.5158,
+      "mean_dev_em_gain": 0.3837
+    },
+    {
+      "iter": 18,
+      "mean_shaped_reward": 0.8151,
+      "mean_dev_em_gain": 0.6128
+    },
+    {
+      "iter": 19,
+      "mean_shaped_reward": 0.8122,
+      "mean_dev_em_gain": 0.6528
+    },
+    {
+      "iter": 20,
+      "mean_shaped_reward": 0.8561,
+      "mean_dev_em_gain": 0.7483
+    },
+    {
+      "iter": 21,
+      "mean_shaped_reward": 0.4507,
+      "mean_dev_em_gain": 0.3316
+    },
+    {
+      "iter": 22,
+      "mean_shaped_reward": 0.7643,
+      "mean_dev_em_gain": 0.6979
+    },
+    {
+      "iter": 23,
+      "mean_shaped_reward": 0.749,
+      "mean_dev_em_gain": 0.6372
+    },
+    {
+      "iter": 24,
+      "mean_shaped_reward": 0.506,
+      "mean_dev_em_gain": 0.3924
+    },
+    {
+      "iter": 25,
+      "mean_shaped_reward": 0.4918,
+      "mean_dev_em_gain": 0.4062
+    },
+    {
+      "iter": 26,
+      "mean_shaped_reward": 0.9577,
+      "mean_dev_em_gain": 0.7951
+    },
+    {
+      "iter": 27,
+      "mean_shaped_reward": 0.4631,
+      "mean_dev_em_gain": 0.3976
+    },
+    {
+      "iter": 28,
+      "mean_shaped_reward": 0.647,
+      "mean_dev_em_gain": 0.5747
+    },
+    {
+      "iter": 29,
+      "mean_shaped_reward": 0.7259,
+      "mean_dev_em_gain": 0.6094
+    },
+    {
+      "iter": 30,
+      "mean_shaped_reward": 0.5753,
+      "mean_dev_em_gain": 0.4583
+    },
+    {
+      "iter": 31,
+      "mean_shaped_reward": 1.0594,
+      "mean_dev_em_gain": 0.9149
+    },
+    {
+      "iter": 32,
+      "mean_shaped_reward": 0.5146,
+      "mean_dev_em_gain": 0.401
+    },
+    {
+      "iter": 33,
+      "mean_shaped_reward": 0.512,
+      "mean_dev_em_gain": 0.4253
+    },
+    {
+      "iter": 34,
+      "mean_shaped_reward": 0.5168,
+      "mean_dev_em_gain": 0.3819
+    },
+    {
+      "iter": 35,
+      "mean_shaped_reward": 0.8642,
+      "mean_dev_em_gain": 0.7569
+    },
+    {
+      "iter": 36,
+      "mean_shaped_reward": 0.838,
+      "mean_dev_em_gain": 0.7778
+    },
+    {
+      "iter": 37,
+      "mean_shaped_reward": 0.8668,
+      "mean_dev_em_gain": 0.7205
+    },
+    {
+      "iter": 38,
+      "mean_shaped_reward": 0.535,
+      "mean_dev_em_gain": 0.408
+    },
+    {
+      "iter": 39,
+      "mean_shaped_reward": 1.0266,
+      "mean_dev_em_gain": 0.8819
+    },
+    {
+      "iter": 40,
+      "mean_shaped_reward": 0.8247,
+      "mean_dev_em_gain": 0.6649
+    }
+  ],
+  "summary": {
+    "random_arm_b": {
+      "overall_mean_reward": 0.0007,
+      "seen_mean_reward": 0.0065,
+      "unseen_mean_reward": -0.0052,
+      "overall_mean_new_acc": 0.0286,
+      "mean_nll_drop": 0.0003
+    },
+    "naive_1step_lora": {
+      "overall_mean_reward": 0.1257,
+      "seen_mean_reward": 0.1497,
+      "unseen_mean_reward": 0.1016,
+      "overall_mean_new_acc": 0.1536,
+      "mean_nll_drop": 0.38
+    },
+    "rl_arm_b_zeroshot": {
+      "overall_mean_reward": 0.3568,
+      "seen_mean_reward": 0.5352,
+      "unseen_mean_reward": 0.1784,
+      "overall_mean_new_acc": 0.3848,
+      "mean_nll_drop": 0.5936
+    },
+    "cold_lora_20": {
+      "overall_mean_reward": 0.6738,
+      "seen_mean_reward": 0.6927,
+      "unseen_mean_reward": 0.6549,
+      "overall_mean_new_acc": 0.7018,
+      "mean_nll_drop": 1.3441
+    },
+    "rl_arm_b_warm20": {
+      "overall_mean_reward": 0.7044,
+      "seen_mean_reward": 0.7344,
+      "unseen_mean_reward": 0.6745,
+      "overall_mean_new_acc": 0.7324,
+      "mean_nll_drop": 1.4032
+    }
+  },
+  "paired_tests": {
+    "rl_arm_b_zeroshot_vs_random_arm_b": {
+      "n_pairs": 24,
+      "mean_diff": 0.3561,
+      "win_rate": 0.6667,
+      "p_ttest": 0.000254,
+      "p_wilcoxon": 0.000534
+    },
+    "rl_arm_b_zeroshot_vs_naive_1step_lora": {
+      "n_pairs": 24,
+      "mean_diff": 0.2311,
+      "win_rate": 0.5,
+      "p_ttest": 0.003259,
+      "p_wilcoxon": 0.00982
+    },
+    "rl_arm_b_warm20_vs_cold_lora_20": {
+      "n_pairs": 24,
+      "mean_diff": 0.0306,
+      "win_rate": 0.375,
+      "p_ttest": 0.065285,
+      "p_wilcoxon": 0.028983
+    }
+  },
+  "table_ids": {
+    "comparison_table_id": "C-fb023428e8b0",
+    "paired_table_id": "C-fa760cf45473"
+  },
+  "figures": [
+    "results/g2_arm_b_llm/fig_g2_arm_b_llm.svg",
+    "results/g2_arm_b_llm/fig_g2_arm_b_llm.png"
+  ]
+}

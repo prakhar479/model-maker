@@ -1,0 +1,806 @@
+{
+  "name": "g7_multimodel_arm_a",
+  "env": {
+    "python": "3.12.15",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "torch": "2.11.0+cu128",
+    "torch_cuda": "12.8",
+    "cuda_available": true,
+    "transformers": "5.25.1",
+    "vllm": "missing (ModuleNotFoundError)",
+    "numpy": "2.5.5",
+    "git_commit": "unknown",
+    "time": "2026-12-03 10:28:51",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "capability": "8.0",
+    "gpu_total_mem_gb": 79.3,
+    "sm_count": 108,
+    "torch_arch_list": [
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "native_kernels_for_this_gpu": true,
+    "driver": "610.43.02"
+  },
+  "elapsed_s": 15300.98,
+  "seeds": [
+    42,
+    43
+  ],
+  "train_models": [
+    "smollm2-135m",
+    "qwen3-0.6b"
+  ],
+  "unseen_model": "smollm2-360m",
+  "n_eval_pairs": 72,
+  "n_hard_pairs": 20,
+  "summary": {
+    "rl_g1_arm_a": {
+      "overall_mean_reward": 0.6832,
+      "overall_mean_new_acc": 0.8249,
+      "unseen_mean_reward": 0.6582,
+      "hard_subset_mean_reward": 0.3766,
+      "by_model": {
+        "smollm2-135m": {
+          "mean_reward": 0.8118,
+          "mean_new_acc": 0.8424
+        },
+        "smollm2-360m": {
+          "mean_reward": 0.6875,
+          "mean_new_acc": 0.877
+        },
+        "qwen3-0.6b": {
+          "mean_reward": 0.5501,
+          "mean_new_acc": 0.7552
+        }
+      },
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.6146,
+          "mean_new_acc": 0.7891
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.4857,
+          "mean_new_acc": 0.7214
+        },
+        "smollm2-135m|seen": {
+          "mean_reward": 0.8516,
+          "mean_new_acc": 0.8932
+        },
+        "smollm2-135m|unseen": {
+          "mean_reward": 0.7721,
+          "mean_new_acc": 0.7917
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.7591,
+          "mean_new_acc": 0.9154
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.6159,
+          "mean_new_acc": 0.8385
+        }
+      }
+    },
+    "conventional_lora": {
+      "overall_mean_reward": 0.7192,
+      "overall_mean_new_acc": 0.8609,
+      "unseen_mean_reward": 0.6914,
+      "hard_subset_mean_reward": 0.3274,
+      "by_model": {
+        "smollm2-135m": {
+          "mean_reward": 0.7428,
+          "mean_new_acc": 0.7734
+        },
+        "smollm2-360m": {
+          "mean_reward": 0.6686,
+          "mean_new_acc": 0.8581
+        },
+        "qwen3-0.6b": {
+          "mean_reward": 0.7461,
+          "mean_new_acc": 0.9512
+        }
+      },
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.7721,
+          "mean_new_acc": 0.9466
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.7201,
+          "mean_new_acc": 0.9557
+        },
+        "smollm2-135m|seen": {
+          "mean_reward": 0.7773,
+          "mean_new_acc": 0.819
+        },
+        "smollm2-135m|unseen": {
+          "mean_reward": 0.7083,
+          "mean_new_acc": 0.7279
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.7162,
+          "mean_new_acc": 0.8724
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.6211,
+          "mean_new_acc": 0.8438
+        }
+      }
+    },
+    "heuristic_arm_a": {
+      "overall_mean_reward": 0.7329,
+      "overall_mean_new_acc": 0.8746,
+      "unseen_mean_reward": 0.71,
+      "hard_subset_mean_reward": 0.3789,
+      "by_model": {
+        "smollm2-135m": {
+          "mean_reward": 0.8079,
+          "mean_new_acc": 0.8385
+        },
+        "smollm2-360m": {
+          "mean_reward": 0.6914,
+          "mean_new_acc": 0.8809
+        },
+        "qwen3-0.6b": {
+          "mean_reward": 0.6992,
+          "mean_new_acc": 0.9043
+        }
+      },
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.7279,
+          "mean_new_acc": 0.9023
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.6706,
+          "mean_new_acc": 0.9062
+        },
+        "smollm2-135m|seen": {
+          "mean_reward": 0.8294,
+          "mean_new_acc": 0.8711
+        },
+        "smollm2-135m|unseen": {
+          "mean_reward": 0.7865,
+          "mean_new_acc": 0.806
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.7396,
+          "mean_new_acc": 0.8958
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.6432,
+          "mean_new_acc": 0.8659
+        }
+      }
+    },
+    "qwen3_4b_prompted": {
+      "overall_mean_reward": 0.75,
+      "overall_mean_new_acc": 0.8917,
+      "unseen_mean_reward": 0.7292,
+      "hard_subset_mean_reward": 0.432,
+      "by_model": {
+        "smollm2-135m": {
+          "mean_reward": 0.8307,
+          "mean_new_acc": 0.8613
+        },
+        "smollm2-360m": {
+          "mean_reward": 0.7077,
+          "mean_new_acc": 0.8971
+        },
+        "qwen3-0.6b": {
+          "mean_reward": 0.7116,
+          "mean_new_acc": 0.9167
+        }
+      },
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.7227,
+          "mean_new_acc": 0.8971
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.7005,
+          "mean_new_acc": 0.9362
+        },
+        "smollm2-135m|seen": {
+          "mean_reward": 0.8607,
+          "mean_new_acc": 0.9023
+        },
+        "smollm2-135m|unseen": {
+          "mean_reward": 0.8008,
+          "mean_new_acc": 0.8203
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.7617,
+          "mean_new_acc": 0.918
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.6536,
+          "mean_new_acc": 0.8763
+        }
+      }
+    },
+    "rl_g7_multimodel_geom": {
+      "overall_mean_reward": 0.7354,
+      "overall_mean_new_acc": 0.8771,
+      "unseen_mean_reward": 0.7087,
+      "hard_subset_mean_reward": 0.3883,
+      "by_model": {
+        "smollm2-135m": {
+          "mean_reward": 0.805,
+          "mean_new_acc": 0.8356
+        },
+        "smollm2-360m": {
+          "mean_reward": 0.6839,
+          "mean_new_acc": 0.8734
+        },
+        "qwen3-0.6b": {
+          "mean_reward": 0.7171,
+          "mean_new_acc": 0.9222
+        }
+      },
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.75,
+          "mean_new_acc": 0.9245
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.6843,
+          "mean_new_acc": 0.9199
+        },
+        "smollm2-135m|seen": {
+          "mean_reward": 0.8275,
+          "mean_new_acc": 0.8691
+        },
+        "smollm2-135m|unseen": {
+          "mean_reward": 0.7825,
+          "mean_new_acc": 0.8021
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.7409,
+          "mean_new_acc": 0.8971
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.627,
+          "mean_new_acc": 0.8496
+        }
+      }
+    },
+    "rl_g7_multimodel_nogeom": {
+      "overall_mean_reward": 0.7164,
+      "overall_mean_new_acc": 0.8581,
+      "unseen_mean_reward": 0.6899,
+      "hard_subset_mean_reward": 0.3613,
+      "by_model": {
+        "smollm2-135m": {
+          "mean_reward": 0.8122,
+          "mean_new_acc": 0.8428
+        },
+        "smollm2-360m": {
+          "mean_reward": 0.6794,
+          "mean_new_acc": 0.8688
+        },
+        "qwen3-0.6b": {
+          "mean_reward": 0.6576,
+          "mean_new_acc": 0.8626
+        }
+      },
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.7012,
+          "mean_new_acc": 0.8757
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.6139,
+          "mean_new_acc": 0.8496
+        },
+        "smollm2-135m|seen": {
+          "mean_reward": 0.8372,
+          "mean_new_acc": 0.8789
+        },
+        "smollm2-135m|unseen": {
+          "mean_reward": 0.7871,
+          "mean_new_acc": 0.8066
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.7428,
+          "mean_new_acc": 0.8991
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.6159,
+          "mean_new_acc": 0.8386
+        }
+      }
+    }
+  },
+  "per_seed_summary": {
+    "rl_g7_multimodel_geom_s42": {
+      "overall_mean_reward": 0.7222,
+      "overall_mean_new_acc": 0.8639,
+      "unseen_mean_reward": 0.6927,
+      "hard_subset_mean_reward": 0.3469,
+      "by_model": {
+        "smollm2-135m": {
+          "mean_reward": 0.7936,
+          "mean_new_acc": 0.8242
+        },
+        "smollm2-360m": {
+          "mean_reward": 0.6712,
+          "mean_new_acc": 0.8607
+        },
+        "qwen3-0.6b": {
+          "mean_reward": 0.7018,
+          "mean_new_acc": 0.9069
+        }
+      },
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.7422,
+          "mean_new_acc": 0.9167
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.6615,
+          "mean_new_acc": 0.8971
+        },
+        "smollm2-135m|seen": {
+          "mean_reward": 0.8203,
+          "mean_new_acc": 0.862
+        },
+        "smollm2-135m|unseen": {
+          "mean_reward": 0.7669,
+          "mean_new_acc": 0.7865
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.7266,
+          "mean_new_acc": 0.8828
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.6159,
+          "mean_new_acc": 0.8386
+        }
+      }
+    },
+    "rl_g7_multimodel_geom_s43": {
+      "overall_mean_reward": 0.7485,
+      "overall_mean_new_acc": 0.8902,
+      "unseen_mean_reward": 0.7246,
+      "hard_subset_mean_reward": 0.4297,
+      "by_model": {
+        "smollm2-135m": {
+          "mean_reward": 0.8164,
+          "mean_new_acc": 0.847
+        },
+        "smollm2-360m": {
+          "mean_reward": 0.6966,
+          "mean_new_acc": 0.8861
+        },
+        "qwen3-0.6b": {
+          "mean_reward": 0.7324,
+          "mean_new_acc": 0.9375
+        }
+      },
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.7578,
+          "mean_new_acc": 0.9323
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.707,
+          "mean_new_acc": 0.9427
+        },
+        "smollm2-135m|seen": {
+          "mean_reward": 0.8346,
+          "mean_new_acc": 0.8763
+        },
+        "smollm2-135m|unseen": {
+          "mean_reward": 0.7982,
+          "mean_new_acc": 0.8177
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.7552,
+          "mean_new_acc": 0.9115
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.638,
+          "mean_new_acc": 0.8607
+        }
+      }
+    },
+    "rl_g7_multimodel_nogeom_s42": {
+      "overall_mean_reward": 0.7324,
+      "overall_mean_new_acc": 0.8741,
+      "unseen_mean_reward": 0.7044,
+      "hard_subset_mean_reward": 0.3727,
+      "by_model": {
+        "smollm2-135m": {
+          "mean_reward": 0.7917,
+          "mean_new_acc": 0.8223
+        },
+        "smollm2-360m": {
+          "mean_reward": 0.6732,
+          "mean_new_acc": 0.8626
+        },
+        "qwen3-0.6b": {
+          "mean_reward": 0.7324,
+          "mean_new_acc": 0.9375
+        }
+      },
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.7591,
+          "mean_new_acc": 0.9336
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.7057,
+          "mean_new_acc": 0.9414
+        },
+        "smollm2-135m|seen": {
+          "mean_reward": 0.8177,
+          "mean_new_acc": 0.8594
+        },
+        "smollm2-135m|unseen": {
+          "mean_reward": 0.7656,
+          "mean_new_acc": 0.7852
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.7162,
+          "mean_new_acc": 0.8724
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.6302,
+          "mean_new_acc": 0.8529
+        }
+      }
+    },
+    "rl_g7_multimodel_nogeom_s43": {
+      "overall_mean_reward": 0.7003,
+      "overall_mean_new_acc": 0.842,
+      "unseen_mean_reward": 0.6755,
+      "hard_subset_mean_reward": 0.35,
+      "by_model": {
+        "smollm2-135m": {
+          "mean_reward": 0.8327,
+          "mean_new_acc": 0.8633
+        },
+        "smollm2-360m": {
+          "mean_reward": 0.6855,
+          "mean_new_acc": 0.875
+        },
+        "qwen3-0.6b": {
+          "mean_reward": 0.5827,
+          "mean_new_acc": 0.7878
+        }
+      },
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.6432,
+          "mean_new_acc": 0.8177
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.5221,
+          "mean_new_acc": 0.7578
+        },
+        "smollm2-135m|seen": {
+          "mean_reward": 0.8568,
+          "mean_new_acc": 0.8984
+        },
+        "smollm2-135m|unseen": {
+          "mean_reward": 0.8086,
+          "mean_new_acc": 0.8281
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.7695,
+          "mean_new_acc": 0.9258
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.6016,
+          "mean_new_acc": 0.8242
+        }
+      }
+    }
+  },
+  "learned_recipes_by_model": {
+    "rl_g7_multimodel_geom": {
+      "smollm2-135m": {
+        "mean_lr": 0.0008,
+        "mean_steps": 160.0,
+        "mean_rank": 16.0,
+        "mean_n_train": 320.0,
+        "modules_all_frac": 1.0
+      },
+      "smollm2-360m": {
+        "mean_lr": 0.0008,
+        "mean_steps": 160.0,
+        "mean_rank": 16.0,
+        "mean_n_train": 320.0,
+        "modules_all_frac": 1.0
+      },
+      "qwen3-0.6b": {
+        "mean_lr": 0.0008,
+        "mean_steps": 160.0,
+        "mean_rank": 16.0,
+        "mean_n_train": 320.0,
+        "modules_all_frac": 1.0
+      }
+    },
+    "rl_g7_multimodel_nogeom": {
+      "smollm2-135m": {
+        "mean_lr": 0.0014,
+        "mean_steps": 160.0,
+        "mean_rank": 16.0,
+        "mean_n_train": 320.0,
+        "modules_all_frac": 0.5
+      },
+      "smollm2-360m": {
+        "mean_lr": 0.0014,
+        "mean_steps": 160.0,
+        "mean_rank": 16.0,
+        "mean_n_train": 320.0,
+        "modules_all_frac": 0.5
+      },
+      "qwen3-0.6b": {
+        "mean_lr": 0.0014,
+        "mean_steps": 160.0,
+        "mean_rank": 16.0,
+        "mean_n_train": 320.0,
+        "modules_all_frac": 0.5
+      }
+    }
+  },
+  "paired_tests": {
+    "geom_vs_nogeom_all72": {
+      "n_pairs": 72,
+      "mean_a": 0.7354,
+      "mean_b": 0.7164,
+      "mean_diff": 0.019,
+      "win_rate": 0.2778,
+      "tie_rate": 0.5694,
+      "p_ttest": 0.032505,
+      "p_wilcoxon": 0.09363
+    },
+    "geom_vs_g1_all72": {
+      "n_pairs": 72,
+      "mean_a": 0.7354,
+      "mean_b": 0.6832,
+      "mean_diff": 0.0522,
+      "win_rate": 0.3056,
+      "tie_rate": 0.5,
+      "p_ttest": 0.016759,
+      "p_wilcoxon": 0.014843
+    },
+    "nogeom_vs_g1_all72": {
+      "n_pairs": 72,
+      "mean_a": 0.7164,
+      "mean_b": 0.6832,
+      "mean_diff": 0.0332,
+      "win_rate": 0.2639,
+      "tie_rate": 0.5,
+      "p_ttest": 0.086123,
+      "p_wilcoxon": 0.303333
+    },
+    "geom_vs_conventional_lora_all72": {
+      "n_pairs": 72,
+      "mean_a": 0.7354,
+      "mean_b": 0.7192,
+      "mean_diff": 0.0162,
+      "win_rate": 0.2361,
+      "tie_rate": 0.5694,
+      "p_ttest": 0.162641,
+      "p_wilcoxon": 0.377746
+    },
+    "geom_vs_heuristic_arm_a_all72": {
+      "n_pairs": 72,
+      "mean_a": 0.7354,
+      "mean_b": 0.7329,
+      "mean_diff": 0.0025,
+      "win_rate": 0.1111,
+      "tie_rate": 0.5972,
+      "p_ttest": 0.744183,
+      "p_wilcoxon": 0.392459
+    },
+    "geom_vs_qwen3_4b_prompted_all72": {
+      "n_pairs": 72,
+      "mean_a": 0.7354,
+      "mean_b": 0.75,
+      "mean_diff": -0.0146,
+      "win_rate": 0.0694,
+      "tie_rate": 0.5972,
+      "p_ttest": 0.099369,
+      "p_wilcoxon": 0.000494
+    },
+    "geom_vs_nogeom_qwen24": {
+      "n_pairs": 24,
+      "mean_a": 0.7171,
+      "mean_b": 0.6576,
+      "mean_diff": 0.0596,
+      "win_rate": 0.5417,
+      "tie_rate": 0.4167,
+      "p_ttest": 0.006213,
+      "p_wilcoxon": 0.002858
+    },
+    "geom_vs_g1_qwen24": {
+      "n_pairs": 24,
+      "mean_a": 0.7171,
+      "mean_b": 0.5501,
+      "mean_diff": 0.167,
+      "win_rate": 0.625,
+      "tie_rate": 0.3333,
+      "p_ttest": 0.006963,
+      "p_wilcoxon": 0.00053
+    },
+    "nogeom_vs_g1_qwen24": {
+      "n_pairs": 24,
+      "mean_a": 0.6576,
+      "mean_b": 0.5501,
+      "mean_diff": 0.1074,
+      "win_rate": 0.5,
+      "tie_rate": 0.25,
+      "p_ttest": 0.052353,
+      "p_wilcoxon": 0.070709
+    },
+    "geom_vs_conventional_lora_qwen24": {
+      "n_pairs": 24,
+      "mean_a": 0.7171,
+      "mean_b": 0.7461,
+      "mean_diff": -0.029,
+      "win_rate": 0.0,
+      "tie_rate": 0.6667,
+      "p_ttest": 0.02585,
+      "p_wilcoxon": 0.011719
+    },
+    "geom_vs_heuristic_arm_a_qwen24": {
+      "n_pairs": 24,
+      "mean_a": 0.7171,
+      "mean_b": 0.6992,
+      "mean_diff": 0.0179,
+      "win_rate": 0.125,
+      "tie_rate": 0.625,
+      "p_ttest": 0.371793,
+      "p_wilcoxon": 0.952724
+    },
+    "geom_vs_qwen3_4b_prompted_qwen24": {
+      "n_pairs": 24,
+      "mean_a": 0.7171,
+      "mean_b": 0.7116,
+      "mean_diff": 0.0055,
+      "win_rate": 0.0417,
+      "tie_rate": 0.625,
+      "p_ttest": 0.750371,
+      "p_wilcoxon": 0.109745
+    },
+    "geom_vs_nogeom_unseen360": {
+      "n_pairs": 24,
+      "mean_a": 0.6839,
+      "mean_b": 0.6794,
+      "mean_diff": 0.0046,
+      "win_rate": 0.1667,
+      "tie_rate": 0.625,
+      "p_ttest": 0.721084,
+      "p_wilcoxon": 0.677063
+    },
+    "geom_vs_g1_unseen360": {
+      "n_pairs": 24,
+      "mean_a": 0.6839,
+      "mean_b": 0.6875,
+      "mean_diff": -0.0036,
+      "win_rate": 0.125,
+      "tie_rate": 0.5833,
+      "p_ttest": 0.641246,
+      "p_wilcoxon": 0.573816
+    },
+    "nogeom_vs_g1_unseen360": {
+      "n_pairs": 24,
+      "mean_a": 0.6794,
+      "mean_b": 0.6875,
+      "mean_diff": -0.0081,
+      "win_rate": 0.125,
+      "tie_rate": 0.625,
+      "p_ttest": 0.581826,
+      "p_wilcoxon": 0.51467
+    },
+    "geom_vs_conventional_lora_unseen360": {
+      "n_pairs": 24,
+      "mean_a": 0.6839,
+      "mean_b": 0.6686,
+      "mean_diff": 0.0153,
+      "win_rate": 0.25,
+      "tie_rate": 0.5417,
+      "p_ttest": 0.320203,
+      "p_wilcoxon": 0.624664
+    },
+    "geom_vs_heuristic_arm_a_unseen360": {
+      "n_pairs": 24,
+      "mean_a": 0.6839,
+      "mean_b": 0.6914,
+      "mean_diff": -0.0075,
+      "win_rate": 0.0833,
+      "tie_rate": 0.5833,
+      "p_ttest": 0.447794,
+      "p_wilcoxon": 0.282934
+    },
+    "geom_vs_qwen3_4b_prompted_unseen360": {
+      "n_pairs": 24,
+      "mean_a": 0.6839,
+      "mean_b": 0.7077,
+      "mean_diff": -0.0238,
+      "win_rate": 0.0833,
+      "tie_rate": 0.5833,
+      "p_ttest": 0.054081,
+      "p_wilcoxon": 0.021739
+    },
+    "geom_vs_nogeom_hard20": {
+      "n_pairs": 20,
+      "mean_a": 0.3883,
+      "mean_b": 0.3613,
+      "mean_diff": 0.0269,
+      "win_rate": 0.4,
+      "tie_rate": 0.2,
+      "p_ttest": 0.297158,
+      "p_wilcoxon": 0.641437
+    },
+    "geom_vs_g1_hard20": {
+      "n_pairs": 20,
+      "mean_a": 0.3883,
+      "mean_b": 0.3766,
+      "mean_diff": 0.0117,
+      "win_rate": 0.55,
+      "tie_rate": 0.05,
+      "p_ttest": 0.569479,
+      "p_wilcoxon": 0.506607
+    },
+    "nogeom_vs_g1_hard20": {
+      "n_pairs": 20,
+      "mean_a": 0.3613,
+      "mean_b": 0.3766,
+      "mean_diff": -0.0152,
+      "win_rate": 0.45,
+      "tie_rate": 0.15,
+      "p_ttest": 0.51155,
+      "p_wilcoxon": 0.740297
+    },
+    "geom_vs_conventional_lora_hard20": {
+      "n_pairs": 20,
+      "mean_a": 0.3883,
+      "mean_b": 0.3274,
+      "mean_diff": 0.0609,
+      "win_rate": 0.65,
+      "tie_rate": 0.0,
+      "p_ttest": 0.142758,
+      "p_wilcoxon": 0.189348
+    },
+    "geom_vs_heuristic_arm_a_hard20": {
+      "n_pairs": 20,
+      "mean_a": 0.3883,
+      "mean_b": 0.3789,
+      "mean_diff": 0.0094,
+      "win_rate": 0.35,
+      "tie_rate": 0.05,
+      "p_ttest": 0.736307,
+      "p_wilcoxon": 0.809147
+    },
+    "geom_vs_qwen3_4b_prompted_hard20": {
+      "n_pairs": 20,
+      "mean_a": 0.3883,
+      "mean_b": 0.432,
+      "mean_diff": -0.0438,
+      "win_rate": 0.25,
+      "tie_rate": 0.05,
+      "p_ttest": 0.174501,
+      "p_wilcoxon": 0.013309
+    }
+  },
+  "table_ids": {
+    "comparison_table_id": "C-6a1c1002305f",
+    "paired_table_id": "C-22201cb851eb"
+  },
+  "figures": {
+    "comparison": [
+      "results/g7_multimodel_arm_a/fig_g7_comparison.svg",
+      "results/g7_multimodel_arm_a/fig_g7_comparison.png"
+    ]
+  }
+}

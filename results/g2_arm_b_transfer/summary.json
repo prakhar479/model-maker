@@ -1,0 +1,128 @@
+{
+  "name": "g2_arm_b_transfer",
+  "elapsed_s": 852.92,
+  "n_pairs": 48,
+  "summary": {
+    "random_arm_b": {
+      "overall_mean_reward": -0.0007,
+      "mean_nll_drop": 0.0003,
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.0052
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": -0.0026
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": -0.0052
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.0
+        }
+      }
+    },
+    "naive_1step_lora": {
+      "overall_mean_reward": 0.2614,
+      "mean_nll_drop": 0.5135,
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.5521
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.2747
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.1562
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.0625
+        }
+      }
+    },
+    "rl_arm_b_zeroshot": {
+      "overall_mean_reward": 0.2266,
+      "mean_nll_drop": 0.3485,
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.2747
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.1055
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.4492
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.0768
+        }
+      }
+    },
+    "cold_lora_20": {
+      "overall_mean_reward": 0.6507,
+      "mean_nll_drop": 1.0557,
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.7109
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.7044
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.6146
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.5729
+        }
+      }
+    },
+    "rl_arm_b_warm20": {
+      "overall_mean_reward": 0.6546,
+      "mean_nll_drop": 1.0678,
+      "by_group": {
+        "qwen3-0.6b|seen": {
+          "mean_reward": 0.7122
+        },
+        "qwen3-0.6b|unseen": {
+          "mean_reward": 0.6862
+        },
+        "smollm2-360m|seen": {
+          "mean_reward": 0.6576
+        },
+        "smollm2-360m|unseen": {
+          "mean_reward": 0.5625
+        }
+      }
+    }
+  },
+  "paired_tests": {
+    "rl_arm_b_zeroshot_vs_random_arm_b": {
+      "n_pairs": 48,
+      "mean_diff": 0.2272,
+      "win_rate": 0.5625,
+      "p_ttest": 0.000652,
+      "p_wilcoxon": 0.001618
+    },
+    "rl_arm_b_zeroshot_vs_naive_1step_lora": {
+      "n_pairs": 48,
+      "mean_diff": -0.0348,
+      "win_rate": 0.3333,
+      "p_ttest": 0.552468,
+      "p_wilcoxon": 0.372276
+    },
+    "rl_arm_b_warm20_vs_cold_lora_20": {
+      "n_pairs": 48,
+      "mean_diff": 0.0039,
+      "win_rate": 0.2083,
+      "p_ttest": 0.675573,
+      "p_wilcoxon": 0.965089
+    }
+  },
+  "table_ids": {
+    "comparison_table_id": "C-8584391437cc",
+    "paired_table_id": "C-bb095d110b5a"
+  },
+  "figures": [
+    "results/g2_arm_b_transfer/fig_g2_transfer.svg",
+    "results/g2_arm_b_transfer/fig_g2_transfer.png"
+  ]
+}
